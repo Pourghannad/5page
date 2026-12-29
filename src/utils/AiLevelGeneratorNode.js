@@ -994,9 +994,18 @@ const buildAiLevel7 = () =>
         { width: "16px", height: "40px" },
         { width: "14px", height: "44px" },
         { width: "44px", height: "16px" },
+        { width: "12px", height: "44px" },
+        { width: "18px", height: "44px" },
+        { width: "16px", height: "36px" },
+        { width: "16px", height: "48px" },
       ],
-      [{ transform: "rotateZ(45deg)" }, { transform: "rotateZ(90deg)" }],
-      [{ borderRadius: "50%" }],
+      [
+        { transform: "rotateZ(45deg)" },
+        { transform: "rotateZ(90deg)" },
+        { transform: "rotateZ(-45deg)" },
+        { transform: "rotateZ(30deg)" },
+      ],
+      [{ borderRadius: "50%" }, { borderRadius: "20%" }],
     ],
     minMut: 1,
     maxMut: 1,
@@ -1115,12 +1124,94 @@ const builders = {
   8: buildAiLevel8,
   9: buildAiLevel9,
 };
+const COLORS = [CHALLENGE_TEAL, CHALLENGE_PURPLE, CHALLENGE_RED, CHALLENGE_YELLOW];
+const SIZES = [
+  ["30px", "30px"], ["40px", "40px"], ["20px", "20px"], ["44px", "44px"],
+  ["16px", "16px"], ["24px", "24px"], ["40px", "14px"], ["12px", "40px"],
+  ["34px", "20px"], ["26px", "26px"], ["36px", "36px"], ["18px", "18px"],
+];
+const TRANSFORMS = [undefined, "rotateZ(45deg)", "rotateZ(-45deg)", "rotateZ(30deg)", "rotateZ(60deg)", "rotateZ(15deg)"];
+const RADII = [undefined, "50%"];
+const pickRandom = (options) => options[Math.floor(Math.random() * options.length)];
+const randomCss = () => {
+  const [width, height] = pickRandom(SIZES);
+  const css = { backgroundColor: pickRandom(COLORS), width, height };
+  const transform = pickRandom(TRANSFORMS);
+  if (transform) css.transform = transform;
+  const borderRadius = pickRandom(RADII);
+  if (borderRadius) css.borderRadius = borderRadius;
+  return css;
+};
+
+// Shape = size + corner rounding + rotation (color is ignored on page 0).
+const effectiveCss = (defaultItem, css) => ({ ...defaultItem, ...css });
+const keyOf = (defaultItem, css) =>
+  JSON.stringify(Object.entries(effectiveCss(defaultItem, css)).sort());
+const shapeOf = (defaultItem, css) => {
+  const e = effectiveCss(defaultItem, css);
+  const rotation = !e.transform || e.transform === "rotateZ(0deg)" ? "none" : e.transform;
+  return JSON.stringify([e.width, e.height, e.borderRadius ?? "0px", rotation]);
+};
+
+const normalizeGrid = (grid, defaultItem, target, isStandard) => {
+  const targetKey = keyOf(defaultItem, target.css);
+  const activeShape = isStandard ? shapeOf(defaultItem, target.css) : null;
+  const seen = new Set([targetKey]);
+  for (const item of grid) {
+    if (item === target) continue;
+    const clashes = () =>
+      seen.has(keyOf(defaultItem, item.css)) ||
+      (isStandard && shapeOf(defaultItem, item.css) === activeShape);
+    if (clashes()) {
+      do {
+        item.css = randomCss();
+      } while (
+        seen.has(keyOf(defaultItem, item.css)) ||
+        (isStandard && shapeOf(defaultItem, item.css) === activeShape)
+      );
+    }
+    seen.add(keyOf(defaultItem, item.css));
+  }
+};
+
+const normalizeLevel = (level) => {
+  const active = level.standard.grid.find((item) => item.active);
+  normalizeGrid(level.standard.grid, level.standard.defaultItem, active, true);
+  for (let p = 1; p <= 5; p++) {
+    const page = level[`page${p}`];
+    const target = page.grid.find((item) => level.ok.includes(item.uuid));
+    normalizeGrid(page.grid, page.defaultItem, target, false);
+  }
+};
+
+const validateLevel = (num, level) => {
+  const grids = [level.standard, ...[1, 2, 3, 4, 5].map((p) => level[`page${p}`])];
+  grids.forEach(({ grid, defaultItem }, i) => {
+    if (grid.length !== GRID_SIZE) throw new Error(`level ${num} grid ${i}: size ${grid.length}`);
+    const keys = grid.map((item) => keyOf(defaultItem, item.css));
+    if (new Set(keys).size !== keys.length) throw new Error(`level ${num} grid ${i}: duplicate items`);
+  });
+  const active = level.standard.grid.find((item) => item.active);
+  const activeShape = shapeOf(level.standard.defaultItem, active.css);
+  level.standard.grid.forEach((item) => {
+    if (item !== active && shapeOf(level.standard.defaultItem, item.css) === activeShape) {
+      throw new Error(`level ${num}: page 0 item shares the active shape`);
+    }
+  });
+  for (let p = 1; p <= 5; p++) {
+    const hits = level[`page${p}`].grid.filter((item) => level.ok.includes(item.uuid));
+    if (hits.length !== 1) throw new Error(`level ${num} page ${p}: ${hits.length} correct items`);
+  }
+};
+
 for (const [num, build] of Object.entries(builders)) {
   const level = build();
   level.standard.grid = padGrid(level.standard.grid);
   for (let p = 1; p <= 5; p++) {
     level[`page${p}`].grid = padGrid(level[`page${p}`].grid);
   }
+  normalizeLevel(level);
+  validateLevel(num, level);
   fs.writeFileSync(
     path.join(outDir, `${num}.json`),
     JSON.stringify(level, null, 2)
