@@ -1049,67 +1049,152 @@ const buildAiLevel8 = () =>
     maxMut: 2,
   });
 
-// AI level 9 — unique feature: "the tilted red bar" (30x18, rotated 15deg, 20%
-// corners, #C8102E). Hardest level: distractors use near-identical reds and
-// 1-degree tilts, and change up to three traits.
-const buildAiLevel9 = () =>
-  buildChallengeLevel({
-    target: {
-      backgroundColor: CHALLENGE_RED,
-      width: "30px",
-      height: "18px",
-      transform: "rotateZ(15deg)",
-      borderRadius: "20%",
-    },
-    pool: [
-      [
-        { backgroundColor: "#B3102A" },
-        { backgroundColor: "#D81E3C" },
-        { backgroundColor: CHALLENGE_PURPLE },
-      ],
-      [
-        { width: "30px", height: "20px" },
-        { width: "28px", height: "18px" },
-        { width: "32px", height: "18px" },
-        { width: "18px", height: "30px" },
-      ],
-      [
-        { transform: "rotateZ(14deg)" },
-        { transform: "rotateZ(16deg)" },
-        { transform: "rotateZ(-15deg)" },
-        { transform: "rotateZ(20deg)" },
-      ],
-      [
-        { borderRadius: "15%" },
-        { borderRadius: "25%" },
-        { borderRadius: "0px" },
-        { borderRadius: "50%" },
-      ],
-    ],
-    minMut: 1,
-    maxMut: 3,
-  });
+// Shape identity ignores color: no two items in a grid may share the same
+// footprint, rotation, and corner rounding. Levels 9-11 are built from blank
+// grids with this stricter rule so every item has a distinct shape.
+const shapeSignature = (css) =>
+  JSON.stringify([
+    css.width,
+    css.height,
+    css.transform || "rotateZ(0deg)",
+    css.borderRadius || "0%",
+  ]);
 
-// AI level 10 — image mode. The target is the exact reference image; each
-// distractor uses the same image with a barely perceptible crop, scale, tint,
-// or rotation. This makes the final level a visual-detail challenge rather
-// than a simple color/shape comparison.
-const buildAiLevel10 = () => {
-  // Reuse a bundled image from the classic image level. This keeps the AI
-  // level self-contained and avoids relying on a remote image URL.
-  const classic = JSON.parse(
-    fs.readFileSync(path.join(__dirname, "../../public/level/10.json"), "utf8")
-  );
-  const reference = classic.standard.grid.find((entry) => entry.active);
-  const image = reference.css.backgroundImage;
+const randEven = (min, max) => {
+  const low = Math.ceil(min / 2) * 2;
+  const high = Math.floor(max / 2) * 2;
+  const steps = Math.floor((high - low) / 2) + 1;
+  return low + 2 * Math.floor(Math.random() * steps);
+};
+
+const SHAPE_FAMILY_BUILDERS = {
+  "square-sharp": () => {
+    const size = randEven(22, 34);
+    return { width: size, height: size, angle: 0, radius: 0 };
+  },
+  "square-rounded": () => {
+    const size = randEven(24, 38);
+    return { width: size, height: size, angle: 0, radius: randEven(20, 36) };
+  },
+  circle: () => {
+    const size = randEven(18, 38);
+    return { width: size, height: size, angle: 0, radius: 50 };
+  },
+  "diamond-sharp": () => {
+    const size = randEven(20, 32);
+    return { width: size, height: size, angle: 45, radius: 0 };
+  },
+  "diamond-rounded": () => {
+    const size = randEven(20, 32);
+    return { width: size, height: size, angle: 45, radius: randEven(18, 32) };
+  },
+  "wide-rect-sharp": () => {
+    const height = randEven(14, 22);
+    return { width: randEven(34, 46), height, angle: 0, radius: 0 };
+  },
+  "wide-rect-rounded": () => {
+    const height = randEven(14, 22);
+    return { width: randEven(32, 46), height, angle: 0, radius: randEven(18, 34) };
+  },
+  "wide-pill": () => {
+    const height = randEven(12, 20);
+    return { width: randEven(32, 46), height, angle: 0, radius: 50 };
+  },
+  "tilted-wide-rect": () => {
+    const height = randEven(14, 22);
+    return {
+      width: randEven(34, 46),
+      height,
+      angle: [28, -28, 32, -32][Math.floor(Math.random() * 4)],
+      radius: randEven(0, 12),
+    };
+  },
+  "tilted-wide-pill": () => {
+    const height = randEven(12, 20);
+    return {
+      width: randEven(32, 44),
+      height,
+      angle: [28, -28, 35, -35, 55, -55][Math.floor(Math.random() * 6)],
+      radius: 50,
+    };
+  },
+  "tall-rect-sharp": () => {
+    const width = randEven(14, 22);
+    return { width, height: randEven(34, 46), angle: 0, radius: 0 };
+  },
+  "tall-rect-rounded": () => {
+    const width = randEven(14, 22);
+    return { width, height: randEven(32, 46), angle: 0, radius: randEven(18, 34) };
+  },
+  "tall-pill": () => {
+    const width = randEven(12, 20);
+    return { width, height: randEven(32, 46), angle: 0, radius: 50 };
+  },
+  "tilted-tall-rect": () => {
+    const width = randEven(14, 20);
+    return {
+      width,
+      height: randEven(34, 44),
+      angle: [28, -28, 60, -60][Math.floor(Math.random() * 4)],
+      radius: randEven(0, 12),
+    };
+  },
+  "tilted-tall-pill": () => {
+    const width = randEven(12, 20);
+    return {
+      width,
+      height: randEven(34, 44),
+      angle: [25, -25, 35, -35, 55, -55][Math.floor(Math.random() * 6)],
+      radius: 50,
+    };
+  },
+  "tilted-tall-rounded": () => {
+    const width = randEven(16, 22);
+    return {
+      width,
+      height: randEven(34, 44),
+      angle: [18, -18, 25, -25][Math.floor(Math.random() * 4)],
+      radius: randEven(24, 40),
+    };
+  },
+  "tilted-square-rounded": () => {
+    const size = randEven(22, 32);
+    return {
+      width: size,
+      height: size,
+      angle: [60, -60, 30, -30][Math.floor(Math.random() * 4)],
+      radius: randEven(10, 26),
+    };
+  },
+  "elongated-diamond": () => {
+    const height = randEven(18, 24);
+    return { width: randEven(34, 42), height, angle: 45, radius: randEven(0, 14) };
+  },
+  leaf: () => {
+    const height = randEven(18, 24);
+    return {
+      width: randEven(26, 34),
+      height,
+      angle: [20, -20, 35, -35][Math.floor(Math.random() * 4)],
+      radius: Math.random() < 0.5 ? "50% 15% 50% 15%" : "15% 50% 15% 50%",
+    };
+  },
+};
+
+const toShapeCss = ({ width, height, angle, radius }) => ({
+  width: `${width}px`,
+  height: `${height}px`,
+  transform: `rotateZ(${angle}deg)`,
+  borderRadius: typeof radius === "number" ? `${radius}%` : radius,
+});
+
+const buildUniqueShapeLevel = ({ target, palette }) => {
   const ok = [];
-  const variants = [
-    { backgroundSize: "cover", backgroundPosition: "center" },
-    { backgroundSize: "101% 101%", backgroundPosition: "center" },
-    { backgroundSize: "cover", backgroundPosition: "49.5% 50%", filter: "saturate(0.97)" },
-    { backgroundSize: "99% 99%", backgroundPosition: "50.5% 49.5%", filter: "contrast(1.02)" },
-    { backgroundSize: "cover", backgroundPosition: "center", filter: "brightness(0.98)" },
-  ];
+  const targetCss = {
+    backgroundColor: target.backgroundColor,
+    ...toShapeCss(target),
+  };
+  const targetShape = shapeSignature(targetCss);
   const shuffle = (items) => {
     for (let i = items.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
@@ -1117,72 +1202,140 @@ const buildAiLevel10 = () => {
     }
     return items;
   };
-  const item = (css) => ({ uuid: uuid(), css: { backgroundImage: image, ...css } });
-  const grid = (target) => {
-    const items = variants.map((css, i) => {
-      if (target && i === 0) {
-        const result = item(css);
-        ok.push(result.uuid);
-        return result;
+
+  const familyNames = Object.keys(SHAPE_FAMILY_BUILDERS).filter(
+    (family) => family !== target.family
+  );
+  const nonTargetColors = palette.filter(
+    (color) => color !== target.backgroundColor
+  );
+
+  const makeGrid = (withOk) => {
+    // Fresh grid: 14 different families and 14 different colors, none of
+    // which repeats the target's shape family or color.
+    const colors = shuffle([...nonTargetColors]).slice(0, 14);
+    if (colors.length < 14) {
+      throw new Error("level 9-11 palette needs 14 non-target colors");
+    }
+    const families = shuffle([...familyNames]);
+    const usedShapes = new Set([targetShape]);
+    const distractors = [];
+    for (const family of families) {
+      if (distractors.length >= 14) break;
+      let base;
+      let signature;
+      for (let attempt = 0; attempt < 20; attempt++) {
+        base = SHAPE_FAMILY_BUILDERS[family]();
+        signature = shapeSignature(base);
+        if (!usedShapes.has(signature)) break;
       }
-      return item(css);
-    });
-    return shuffle(items);
+      if (!signature || usedShapes.has(signature)) continue;
+      usedShapes.add(signature);
+      const color = colors[distractors.length];
+      distractors.push({
+        uuid: uuid(),
+        css: { backgroundColor: color, ...toShapeCss(base) },
+      });
+    }
+    if (distractors.length < 14) {
+      throw new Error("could not build 14 distinct distractors");
+    }
+    const targetItem = { uuid: uuid(), css: { ...targetCss } };
+    if (withOk) ok.push(targetItem.uuid);
+    distractors.push(targetItem);
+    return shuffle(distractors);
   };
-  const level = { imageMode: true, standard: {
-    standard: true,
-    defaultItem: { backgroundSize: "cover" },
-    grid: grid(false).map((item, i) => ({ ...item, active: i === 0 }))
-  }};
-  // Keep the exact image only on the reference page; each later page has one.
-  level.standard.grid = [item(variants[0]), item(variants[1]), item(variants[2]), item(variants[3]), item(variants[4])];
-  level.standard.grid[0].active = true;
-  for (let p = 1; p <= 5; p++) level[`page${p}`] = { defaultItem: {}, grid: grid(true) };
+
+  const sample = makeGrid(false);
+  const active = sample.find(
+    (item) => shapeSignature(item.css) === targetShape
+  );
+  const level = {
+    uniqueShapes: true,
+    uniqueColors: true,
+    standard: {
+      standard: true,
+      defaultItem: {},
+      grid: sample.map((item) =>
+        item === active ? { ...item, active: true } : item
+      ),
+    },
+  };
+  for (let p = 1; p <= 5; p++) {
+    level[`page${p}`] = { defaultItem: {}, grid: makeGrid(true) };
+  }
   level.ok = ok;
   return level;
 };
 
-// AI level 11 — identify the muted violet sliver: a tiny, softly rounded
-// rectangle at a precise shallow angle. Distractors alter one subtle value
-// at a time (including near-neighbor color and 1–3 degree angle changes).
-const buildAiLevel11 = () =>
-  buildChallengeLevel({
+const AI_UNIQUE_PALETTE = [
+  "#00B2A9",
+  "#451B7A",
+  "#C8102E",
+  "#EAFF00",
+  "#2563EB",
+  "#F97316",
+  "#16A34A",
+  "#DB2777",
+  "#7C3AED",
+  "#0891B2",
+  "#92400E",
+  "#65A30D",
+  "#E11D48",
+  "#4F46E5",
+  "#0F766E",
+  "#B45309",
+  "#9333EA",
+  "#BE123C",
+  "#3F6212",
+  "#0369A1",
+  "#C2410C",
+  "#15803D",
+  "#A21CAF",
+  "#475569",
+];
+
+// AI level 9 — the red capsule tilted -25 degrees. Every item on every grid
+// has its own shape family and its own color.
+const buildAiLevel9 = () =>
+  buildUniqueShapeLevel({
     target: {
-      backgroundColor: "#754C78",
-      width: "27px",
-      height: "19px",
-      transform: "rotateZ(17deg)",
-      borderRadius: "18%",
+      backgroundColor: CHALLENGE_RED,
+      width: 30,
+      height: 18,
+      angle: -25,
+      radius: 50,
+      family: "tilted-wide-pill",
     },
-    pool: [
-      [
-        { backgroundColor: "#704B74" },
-        { backgroundColor: "#7A507D" },
-        { backgroundColor: "#754C79" },
-        { backgroundColor: "#6F4A73" },
-      ],
-      [
-        { width: "26px", height: "19px" },
-        { width: "28px", height: "19px" },
-        { width: "27px", height: "18px" },
-        { width: "27px", height: "20px" },
-        { width: "19px", height: "27px" },
-      ],
-      [
-        { transform: "rotateZ(15deg)" },
-        { transform: "rotateZ(16deg)" },
-        { transform: "rotateZ(18deg)" },
-        { transform: "rotateZ(19deg)" },
-      ],
-      [
-        { borderRadius: "16%" },
-        { borderRadius: "20%" },
-        { borderRadius: "22%" },
-        { borderRadius: "15%" },
-      ],
-    ],
-    minMut: 1,
-    maxMut: 2,
+    palette: AI_UNIQUE_PALETTE,
+  });
+
+// AI level 10 — the tall purple rounded bar tilted 18 degrees.
+const buildAiLevel10 = () =>
+  buildUniqueShapeLevel({
+    target: {
+      backgroundColor: CHALLENGE_PURPLE,
+      width: 18,
+      height: 38,
+      angle: 18,
+      radius: 35,
+      family: "tilted-tall-rounded",
+    },
+    palette: AI_UNIQUE_PALETTE,
+  });
+
+// AI level 11 — the soft-cornered yellow square tilted 62 degrees.
+const buildAiLevel11 = () =>
+  buildUniqueShapeLevel({
+    target: {
+      backgroundColor: CHALLENGE_YELLOW,
+      width: 26,
+      height: 26,
+      angle: 62,
+      radius: 18,
+      family: "tilted-square-rounded",
+    },
+    palette: AI_UNIQUE_PALETTE,
   });
 
 // Every grid (page 0 and pages 1-5) must have exactly 15 items. Filler boxes are
@@ -1272,7 +1425,6 @@ const normalizeGrid = (grid, defaultItem, target, isStandard) => {
 };
 
 const normalizeLevel = (level) => {
-  if (level.imageMode) return;
   const active = level.standard.grid.find((item) => item.active);
   normalizeGrid(level.standard.grid, level.standard.defaultItem, active, true);
   for (let p = 1; p <= 5; p++) {
@@ -1287,24 +1439,36 @@ const validateLevel = (num, level) => {
   grids.forEach(({ grid, defaultItem }, i) => {
     if (grid.length !== GRID_SIZE) throw new Error(`level ${num} grid ${i}: size ${grid.length}`);
     const keys = grid.map((item) => keyOf(defaultItem, item.css));
-    if (!level.imageMode && new Set(keys).size !== keys.length) throw new Error(`level ${num} grid ${i}: duplicate items`);
-  });
-  if (!level.imageMode) {
-    const active = level.standard.grid.find((item) => item.active);
-    const activeShape = shapeOf(level.standard.defaultItem, active.css);
-    level.standard.grid.forEach((item) => {
-      if (item !== active && shapeOf(level.standard.defaultItem, item.css) === activeShape) {
-        throw new Error(`level ${num}: page 0 item shares the active shape`);
+    if (new Set(keys).size !== keys.length) throw new Error(`level ${num} grid ${i}: duplicate items`);
+    if (level.uniqueShapes) {
+      const shapes = grid.map((item) => shapeSignature(effectiveCss(defaultItem, item.css)));
+      if (new Set(shapes).size !== shapes.length) {
+        throw new Error(`level ${num} grid ${i}: duplicate shapes`);
       }
-    });
-  }
+    }
+    if (level.uniqueColors) {
+      const colors = grid.map((item) => effectiveCss(defaultItem, item.css).backgroundColor);
+      if (new Set(colors).size !== colors.length) {
+        throw new Error(`level ${num} grid ${i}: duplicate colors`);
+      }
+    }
+  });
+  const active = level.standard.grid.find((item) => item.active);
+  const activeShape = shapeOf(level.standard.defaultItem, active.css);
+  level.standard.grid.forEach((item) => {
+    if (item !== active && shapeOf(level.standard.defaultItem, item.css) === activeShape) {
+      throw new Error(`level ${num}: page 0 item shares the active shape`);
+    }
+  });
   for (let p = 1; p <= 5; p++) {
     const hits = level[`page${p}`].grid.filter((item) => level.ok.includes(item.uuid));
     if (hits.length !== 1) throw new Error(`level ${num} page ${p}: ${hits.length} correct items`);
   }
 };
 
+const requestedLevels = process.argv.slice(2);
 for (const [num, build] of Object.entries(builders)) {
+  if (requestedLevels.length && !requestedLevels.includes(num)) continue;
   const level = build();
   level.standard.grid = padGrid(level.standard.grid);
   for (let p = 1; p <= 5; p++) {
