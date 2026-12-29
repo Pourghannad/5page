@@ -133,3 +133,27 @@ export const LevelSelect = [
       }
     }
   ];
+
+export const AiLevelSelect = [
+    {
+      number: 1,
+      count: {
+        correct: 0,
+        wrong: 0
+      },
+    },
+    {
+      number: 2,
+      count: {
+        correct: 0,
+        wrong: 0
+      },
+    },
+    {
+      number: 3,
+      count: {
+        correct: 0,
+        wrong: 0
+      },
+    }
+  ];

@@ -9,7 +9,7 @@ import { LSG } from "../../utils/store";
 import { withRouter } from "react-router-dom";
 const Home = (props) => {
   const [intro, setIntro] = useState(!LSG("intro"));
-  const isLevel = LSG("level");
+  const section = LSG("section") || (LSG("level") ? "classic" : "");
   useEffect(() => {
     setTimeout(() => {
       setIntro(false);
@@ -37,9 +37,9 @@ const Home = (props) => {
           <button
             aria-label="Play"
             onClick={() =>
-              isLevel
-                ? props.history.push("/level")
-                : props.history.push("/play?level=1")
+              section
+                ? props.history.push(`/level?section=${section}`)
+                : props.history.push("/select")
             }
           >
             <Play />

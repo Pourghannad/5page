@@ -1,17 +1,17 @@
 import React, { useEffect, useRef, useState } from "react";
-import { withRouter } from "react-router";
+import { withRouter } from "react-router-dom";
 import style from "./style.module.scss";
 import Grid from "./component/Grid";
 import classNames from "classnames";
 import { LSG, LSS } from "../../utils/store";
 import useQueryParams from "../../utils/useQueryParams";
+import { getSection } from "../../utils/sections";
 import StateModal from "./component/StateModal";
 import useSound from "use-sound";
 import gameOver from "../../assets/game-over.mp3";
 import gameSuccess from "../../assets/success.mp3";
 
 const TOTAL_PAGES = 5;
-const MAX_LEVEL = 19;
 const PAGE_KEYS = Array.from({ length: TOTAL_PAGES }, (_, i) => i + 1);
 
 const Play = (props) => {
@@ -24,18 +24,20 @@ const Play = (props) => {
   const [finish, setFinish] = useState(false);
 
   const { queryParams } = useQueryParams();
+  const section = getSection(queryParams.section);
+  const sectionQuery = queryParams.section ? `&section=${section.key}` : "";
   const [playGameOver] = useSound(gameOver);
   const [playGameSuccess] = useSound(gameSuccess);
 
   useEffect(() => {
     if (playContainerRef?.current && modalStatus === "") {
-      if (!LSG("level")) {
+      if (!LSG("level") && !LSG(section.storageKey)) {
         setIntro(true);
         const timer = setTimeout(() => setIntro(false), 4000);
         return () => clearTimeout(timer);
       }
     }
-  }, [modalStatus]);
+  }, [modalStatus, section.storageKey]);
 
   useEffect(() => {
     if (playContainerRef.current) {
@@ -46,16 +48,16 @@ const Play = (props) => {
   useEffect(() => {
     if (queryParams.level) {
       setLevelData({});
-      fetch(`/5page/level/${queryParams.level}.json`)
+      fetch(`/5page/${section.folder}/${queryParams.level}.json`)
         .then((response) => response.json())
         .then((data) => setLevelData(data))
         .catch((err) => {
           alert(err);
           setLevelData({});
-          props.history.push(`/level`);
+          props.history.push(`/level?section=${section.key}`);
         });
     }
-  }, [props.history, queryParams.level]);
+  }, [props.history, queryParams.level, section.folder, section.key]);
 
   const handleSelected = (uuid, page) => {
     setSelected((prev) => {
@@ -76,7 +78,7 @@ const Play = (props) => {
   const updateLevelProgress = (levelNum, isCorrect) => {
     let levelStorage = [];
     try {
-      levelStorage = JSON.parse(LSG("level")) || [];
+      levelStorage = JSON.parse(LSG(section.storageKey)) || [];
     } catch (error) {
       levelStorage = [];
     }
@@ -96,7 +98,7 @@ const Play = (props) => {
       }
     }
 
-    LSS("level", JSON.stringify(levelStorage));
+    LSS(section.storageKey, JSON.stringify(levelStorage));
   };
 
   const checkAnswers = (currentLevel) => {
@@ -128,8 +130,8 @@ const Play = (props) => {
       setModalStatus("win");
       playGameSuccess();
 
-      if (currentLevelNum < MAX_LEVEL) {
-        props.history.push(`/play?level=${currentLevelNum + 1}`);
+      if (currentLevelNum < section.maxLevel) {
+        props.history.push(`/play?level=${currentLevelNum + 1}${sectionQuery}`);
         setSelected({});
         setTimeout(() => setModalStatus(""), 3000);
       } else {
@@ -163,10 +165,10 @@ const Play = (props) => {
       <div className={style["play-head"]}>
         <button
           className={style["back"]}
-          onClick={() => props.history.push("/level", { from: "play" })}
+          onClick={() => props.history.push(`/level?section=${section.key}`, { from: "play" })}
           aria-label="Back to levels"
         />
-        <h4>Level {queryParams.level}</h4>
+        <h4>{section.key === "ai" ? "AI Level" : "Level"} {queryParams.level}</h4>
       </div>
 
       <div
