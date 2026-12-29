@@ -424,13 +424,706 @@ const buildAiLevel3 = () => {
   return level;
 };
 
+// AI level 4 — unique feature: "the yellow diamond" (a yellow square rotated 45deg).
+// Page 0 shows a yellow diamond among squares, circles and diamonds of other
+// colors. Every page has 15 items and exactly one yellow diamond; the
+// distractors are yellow squares/circles and non-yellow diamonds, so each one
+// shares only one of the two traits.
+const buildAiLevel4 = () => {
+  const TEAL = "#00B2A9";
+  const PURPLE = "#451B7A";
+  const RED = "#C8102E";
+  const YELLOW = "#EAFF00";
+  const ok = [];
+
+  const box = (css = {}) => ({ uuid: uuid(), css });
+  const circle = (css = {}) => box({ borderRadius: "50%", ...css });
+  const diamond = (css = {}) =>
+    box({ transform: "rotateZ(45deg)", ...css });
+  const yellowDiamond = (css = {}) => {
+    const id = uuid();
+    ok.push(id);
+    return {
+      uuid: id,
+      css: { transform: "rotateZ(45deg)", backgroundColor: YELLOW, ...css },
+    };
+  };
+  const shuffle = (items) => {
+    for (let i = items.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [items[i], items[j]] = [items[j], items[i]];
+    }
+    return items;
+  };
+  const page = (defaultItem, grid) => ({ defaultItem, grid: shuffle(grid) });
+  const defaults = (size) => ({
+    width: `${size}px`,
+    height: `${size}px`,
+    backgroundColor: TEAL,
+  });
+
+  const level = {
+    standard: {
+      standard: true,
+      defaultItem: defaults(30),
+      grid: [
+        { css: {} },
+        { css: { width: "40px", height: "40px" } },
+        { css: { backgroundColor: RED } },
+        { css: { borderRadius: "50%" } },
+        { css: { backgroundColor: YELLOW } },
+        { css: { transform: "rotateZ(45deg)" } },
+        { css: { borderRadius: "50%", backgroundColor: PURPLE } },
+        {
+          css: { transform: "rotateZ(45deg)", backgroundColor: YELLOW },
+          active: true,
+        },
+        { css: { width: "15px", height: "15px" } },
+        { css: { borderRadius: "50%", backgroundColor: YELLOW } },
+        { css: { transform: "rotateZ(45deg)", backgroundColor: RED } },
+        { css: { transform: "rotateZ(45deg)", backgroundColor: PURPLE } },
+      ],
+    },
+    page1: page(defaults(32), [
+      box(),
+      box({ width: "44px", height: "44px" }),
+      box({ backgroundColor: RED }),
+      circle(),
+      circle({ backgroundColor: YELLOW }),
+      box({ backgroundColor: YELLOW }),
+      diamond({ backgroundColor: RED }),
+      diamond({ backgroundColor: PURPLE }),
+      diamond({ width: "18px", height: "18px", backgroundColor: RED }),
+      diamond(),
+      box({ backgroundColor: PURPLE, width: "26px", height: "26px" }),
+      circle({ backgroundColor: RED, width: "22px", height: "22px" }),
+      box({ backgroundColor: YELLOW, width: "24px", height: "24px" }),
+      yellowDiamond({ width: "26px", height: "26px" }),
+      circle({ backgroundColor: PURPLE }),
+    ]),
+    page2: page(defaults(40), [
+      box({ backgroundColor: RED }),
+      box(),
+      box({ width: "22px", height: "22px" }),
+      circle({ width: "20px", height: "20px" }),
+      circle({ backgroundColor: YELLOW, width: "28px", height: "28px" }),
+      box({ backgroundColor: YELLOW }),
+      diamond({ backgroundColor: PURPLE }),
+      diamond({ backgroundColor: RED, width: "28px", height: "28px" }),
+      diamond({ width: "16px", height: "16px" }),
+      box({ width: "50px", height: "16px" }),
+      box({ backgroundColor: PURPLE, width: "30px", height: "30px" }),
+      circle({ backgroundColor: RED, width: "18px", height: "18px" }),
+      box({ backgroundColor: YELLOW, width: "28px", height: "28px" }),
+      yellowDiamond({ width: "24px", height: "24px" }),
+      diamond({ width: "30px", height: "30px" }),
+    ]),
+    page3: page(defaults(26), [
+      box({ width: "38px", height: "38px" }),
+      box({ backgroundColor: PURPLE }),
+      box(),
+      diamond({ width: "20px", height: "20px" }),
+      box({ backgroundColor: RED, width: "34px", height: "34px" }),
+      circle({ backgroundColor: RED, width: "36px", height: "36px" }),
+      box({ width: "14px", height: "14px" }),
+      box({ backgroundColor: YELLOW, width: "30px", height: "30px" }),
+      box({ width: "40px", height: "12px" }),
+      diamond({ backgroundColor: RED, width: "14px", height: "14px" }),
+      circle({ backgroundColor: YELLOW, width: "16px", height: "16px" }),
+      yellowDiamond({ width: "24px", height: "24px" }),
+      circle({ backgroundColor: PURPLE, width: "22px", height: "22px" }),
+      diamond({ backgroundColor: PURPLE, width: "12px", height: "12px" }),
+      box({ backgroundColor: RED, width: "24px", height: "24px" }),
+    ]),
+    page4: page(defaults(36), [
+      box({ width: "48px", height: "48px" }),
+      box({ width: "16px", height: "16px" }),
+      diamond({ backgroundColor: PURPLE }),
+      box({ width: "30px", height: "10px" }),
+      circle({ backgroundColor: RED, width: "14px", height: "14px" }),
+      box({ backgroundColor: RED }),
+      box(),
+      box({ width: "42px", height: "42px" }),
+      box({ backgroundColor: YELLOW, width: "26px", height: "26px" }),
+      circle({ backgroundColor: YELLOW, width: "22px", height: "22px" }),
+      diamond({ backgroundColor: RED, width: "22px", height: "22px" }),
+      yellowDiamond({ width: "40px", height: "40px" }),
+      circle({ backgroundColor: PURPLE, width: "34px", height: "34px" }),
+      diamond({ backgroundColor: RED, width: "14px", height: "14px" }),
+      box({ width: "44px", height: "12px" }),
+    ]),
+    page5: page(defaults(44), [
+      box({ backgroundColor: PURPLE }),
+      box({ width: "24px", height: "24px" }),
+      diamond({ backgroundColor: RED, width: "34px", height: "34px" }),
+      box(),
+      box({ backgroundColor: RED, width: "34px", height: "34px" }),
+      box({ width: "50px", height: "18px" }),
+      box({ backgroundColor: YELLOW }),
+      box({ width: "20px", height: "20px" }),
+      diamond({ backgroundColor: PURPLE, width: "30px", height: "30px" }),
+      circle({ backgroundColor: PURPLE, width: "48px", height: "48px" }),
+      box({ width: "38px", height: "38px" }),
+      circle({ backgroundColor: RED, width: "28px", height: "28px" }),
+      yellowDiamond({ width: "18px", height: "18px" }),
+      diamond({ backgroundColor: RED, width: "36px", height: "36px" }),
+      circle({ backgroundColor: YELLOW, width: "30px", height: "30px" }),
+    ]),
+    ok,
+  };
+
+  for (let p = 1; p <= 5; p++) {
+    const matches = level[`page${p}`].grid.filter((item) =>
+      ok.includes(item.uuid)
+    );
+    if (matches.length !== 1) {
+      throw new Error(`page${p} must contain exactly one correct item`);
+    }
+  }
+  return level;
+};
+
+// AI level 5 — unique feature: "the purple diamond" (purple, rotated 45deg).
+// Page 0 shows a purple diamond among look-alikes. Every page has 16 items and
+// exactly one purple diamond. Distractors match two of the three traits
+// (purple + square/circle, purple + diamond at 30deg, or diamond + another
+// color), so a quick glance is not enough.
+const buildAiLevel5 = () => {
+  const TEAL = "#00B2A9";
+  const PURPLE = "#451B7A";
+  const RED = "#C8102E";
+  const YELLOW = "#EAFF00";
+  const ok = [];
+
+  const box = (css = {}) => ({ uuid: uuid(), css });
+  const circle = (css = {}) => box({ borderRadius: "50%", ...css });
+  const diamond = (css = {}) => box({ transform: "rotateZ(45deg)", ...css });
+  const purpleDiamond = (css = {}) => {
+    const id = uuid();
+    ok.push(id);
+    return {
+      uuid: id,
+      css: { transform: "rotateZ(45deg)", backgroundColor: PURPLE, ...css },
+    };
+  };
+  const shuffle = (items) => {
+    for (let i = items.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [items[i], items[j]] = [items[j], items[i]];
+    }
+    return items;
+  };
+  const page = (defaultItem, grid) => ({ defaultItem, grid: shuffle(grid) });
+  const defaults = (size) => ({
+    width: `${size}px`,
+    height: `${size}px`,
+    backgroundColor: TEAL,
+  });
+
+  const level = {
+    standard: {
+      standard: true,
+      defaultItem: defaults(30),
+      grid: [
+        { css: {} },
+        { css: { width: "40px", height: "40px" } },
+        { css: { backgroundColor: RED } },
+        { css: { borderRadius: "50%", backgroundColor: PURPLE } },
+        { css: { backgroundColor: YELLOW } },
+        { css: { transform: "rotateZ(30deg)", backgroundColor: PURPLE } },
+        { css: { transform: "rotateZ(45deg)", backgroundColor: PURPLE }, active: true },
+        { css: { transform: "rotateZ(45deg)", backgroundColor: YELLOW } },
+        { css: { width: "15px", height: "15px" } },
+        { css: { backgroundColor: PURPLE, width: "20px", height: "20px" } },
+        { css: { transform: "rotateZ(45deg)", backgroundColor: RED } },
+        { css: { transform: "rotateZ(45deg)", backgroundColor: TEAL } },
+        { css: { borderRadius: "50%", backgroundColor: YELLOW } },
+        { css: { width: "35px", height: "12px" } },
+        { css: { transform: "rotateZ(60deg)", backgroundColor: PURPLE } },
+      ],
+    },
+    page1: page(defaults(32), [
+      box({ backgroundColor: PURPLE }),
+      box({ backgroundColor: PURPLE, width: "44px", height: "44px" }),
+      circle({ backgroundColor: PURPLE }),
+      diamond({ backgroundColor: RED }),
+      diamond({ backgroundColor: YELLOW, width: "24px", height: "24px" }),
+      diamond({ backgroundColor: TEAL, width: "20px", height: "20px" }),
+      box({ transform: "rotateZ(30deg)", backgroundColor: PURPLE }),
+      box({ transform: "rotateZ(60deg)", backgroundColor: PURPLE, width: "26px", height: "26px" }),
+      circle({ width: "26px", height: "26px" }),
+      box({ backgroundColor: YELLOW }),
+      diamond({ width: "18px", height: "18px" }),
+      circle({ backgroundColor: RED, width: "22px", height: "22px" }),
+      box({ backgroundColor: RED, width: "24px", height: "24px" }),
+      box({ width: "40px", height: "14px" }),
+      purpleDiamond({ width: "28px", height: "28px" }),
+    ]),
+    page2: page(defaults(40), [
+      box({ backgroundColor: PURPLE, width: "30px", height: "30px" }),
+      circle({ backgroundColor: PURPLE, width: "20px", height: "20px" }),
+      diamond({ backgroundColor: TEAL, width: "28px", height: "28px" }),
+      box({ transform: "rotateZ(30deg)", backgroundColor: PURPLE, width: "22px", height: "22px" }),
+      diamond({ backgroundColor: YELLOW }),
+      box({ backgroundColor: RED, width: "34px", height: "34px" }),
+      circle({ backgroundColor: YELLOW, width: "28px", height: "28px" }),
+      box({ width: "50px", height: "16px" }),
+      diamond({ backgroundColor: RED, width: "16px", height: "16px" }),
+      box({ backgroundColor: TEAL, width: "18px", height: "18px" }),
+      circle({ backgroundColor: RED, width: "18px", height: "18px" }),
+      box({ transform: "rotateZ(60deg)", backgroundColor: PURPLE, width: "24px", height: "24px" }),
+      diamond({ backgroundColor: PURPLE, width: "12px", height: "12px" }),
+      box({ backgroundColor: YELLOW, width: "28px", height: "28px" }),
+      purpleDiamond({ width: "30px", height: "30px" }),
+    ]),
+    page3: page(defaults(26), [
+      box({ width: "38px", height: "38px" }),
+      box({ backgroundColor: PURPLE, width: "34px", height: "34px" }),
+      circle({ backgroundColor: PURPLE, width: "16px", height: "16px" }),
+      diamond({ backgroundColor: RED, width: "20px", height: "20px" }),
+      box({ transform: "rotateZ(30deg)", backgroundColor: PURPLE, width: "20px", height: "20px" }),
+      circle({ backgroundColor: RED, width: "36px", height: "36px" }),
+      box({ width: "14px", height: "14px" }),
+      box({ backgroundColor: YELLOW, width: "30px", height: "30px" }),
+      diamond({ backgroundColor: TEAL, width: "14px", height: "14px" }),
+      box({ width: "40px", height: "12px" }),
+      circle({ backgroundColor: YELLOW, width: "16px", height: "16px" }),
+      diamond({ backgroundColor: YELLOW, width: "18px", height: "18px" }),
+      box({ backgroundColor: PURPLE, transform: "rotateZ(70deg)", width: "22px", height: "22px" }),
+      diamond({ backgroundColor: PURPLE, width: "12px", height: "12px", borderRadius: "50%" }),
+      purpleDiamond({ width: "24px", height: "24px" }),
+    ]),
+    page4: page(defaults(36), [
+      box({ width: "48px", height: "48px" }),
+      box({ backgroundColor: PURPLE, width: "16px", height: "16px" }),
+      diamond({ backgroundColor: YELLOW, width: "18px", height: "18px" }),
+      box({ width: "30px", height: "10px" }),
+      circle({ backgroundColor: RED, width: "14px", height: "14px" }),
+      box({ backgroundColor: RED }),
+      box({ backgroundColor: PURPLE, transform: "rotateZ(20deg)", width: "34px", height: "34px" }),
+      box({ width: "42px", height: "42px" }),
+      circle({ backgroundColor: PURPLE, width: "30px", height: "30px" }),
+      box({ backgroundColor: YELLOW, width: "26px", height: "26px" }),
+      diamond({ backgroundColor: RED, width: "22px", height: "22px" }),
+      diamond({ backgroundColor: TEAL, width: "28px", height: "28px" }),
+      box({ transform: "rotateZ(15deg)", backgroundColor: PURPLE, width: "20px", height: "20px" }),
+      box({ width: "44px", height: "12px" }),
+      purpleDiamond({ width: "40px", height: "40px" }),
+    ]),
+    page5: page(defaults(44), [
+      box({ backgroundColor: PURPLE, width: "24px", height: "24px" }),
+      box({ width: "24px", height: "24px" }),
+      diamond({ backgroundColor: RED, width: "34px", height: "34px" }),
+      box({ transform: "rotateZ(35deg)", backgroundColor: PURPLE, width: "24px", height: "24px" }),
+      box({ backgroundColor: RED, width: "34px", height: "34px" }),
+      box({ width: "50px", height: "18px" }),
+      diamond({ backgroundColor: YELLOW, width: "20px", height: "20px" }),
+      box({ width: "20px", height: "20px" }),
+      diamond({ backgroundColor: PURPLE, width: "30px", height: "30px", borderRadius: "50%" }),
+      circle({ backgroundColor: PURPLE, width: "48px", height: "48px" }),
+      box({ width: "38px", height: "38px" }),
+      circle({ backgroundColor: RED, width: "28px", height: "28px" }),
+      diamond({ backgroundColor: TEAL, width: "18px", height: "18px" }),
+      box({ backgroundColor: YELLOW, transform: "rotateZ(40deg)", width: "20px", height: "20px" }),
+      purpleDiamond({ width: "36px", height: "36px" }),
+    ]),
+    ok,
+  };
+
+  for (let p = 1; p <= 5; p++) {
+    const matches = level[`page${p}`].grid.filter((item) =>
+      ok.includes(item.uuid)
+    );
+    if (matches.length !== 1) {
+      throw new Error(`page${p} must contain exactly one correct item`);
+    }
+  }
+  return level;
+};
+
+// AI level 6 — unique feature: "the teal kite" (a 20x34 teal rectangle rotated 45deg).
+// Page 0 shows the kite among squares and circles. Every page hides one kite
+// among near-identical look-alikes: same shape with a different tilt (-45, 30,
+// 60, 0deg), a square diamond, a wide kite, or a kite in red/purple/yellow.
+const buildAiLevel6 = () => {
+  const TEAL = "#00B2A9";
+  const PURPLE = "#451B7A";
+  const RED = "#C8102E";
+  const YELLOW = "#EAFF00";
+  const ok = [];
+
+  const box = (css = {}) => ({ uuid: uuid(), css });
+  const kite = (css = {}) => {
+    const id = uuid();
+    ok.push(id);
+    return {
+      uuid: id,
+      css: { transform: "rotateZ(45deg)", width: "20px", height: "34px", ...css },
+    };
+  };
+  const shuffle = (items) => {
+    for (let i = items.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [items[i], items[j]] = [items[j], items[i]];
+    }
+    return items;
+  };
+  const page = (defaultItem, grid) => ({ defaultItem, grid: shuffle(grid) });
+  const defaults = (size) => ({
+    width: `${size}px`,
+    height: `${size}px`,
+    backgroundColor: TEAL,
+  });
+
+  const level = {
+    standard: {
+      standard: true,
+      defaultItem: defaults(30),
+      grid: [
+        { css: {} },
+        { css: { width: "40px", height: "40px" } },
+        { css: { backgroundColor: RED } },
+        { css: { borderRadius: "50%" } },
+        { css: { backgroundColor: YELLOW } },
+        { css: { transform: "rotateZ(45deg)", width: "26px", height: "26px" } },
+        { css: { width: "20px", height: "34px" } },
+        { css: { transform: "rotateZ(-45deg)", width: "20px", height: "34px" } },
+        {
+          css: { transform: "rotateZ(45deg)", width: "20px", height: "34px" },
+          active: true,
+        },
+        { css: { transform: "rotateZ(30deg)", width: "20px", height: "34px" } },
+        { css: { transform: "rotateZ(45deg)", width: "34px", height: "20px" } },
+        { css: { transform: "rotateZ(45deg)", width: "20px", height: "34px", backgroundColor: PURPLE } },
+        { css: { width: "15px", height: "15px" } },
+        { css: { borderRadius: "50%", width: "24px", height: "24px", backgroundColor: RED } },
+        { css: { width: "40px", height: "14px" } },
+      ],
+    },
+    page1: page(defaults(32), [
+      kite(),
+      box({ transform: "rotateZ(-45deg)", width: "20px", height: "34px" }),
+      box({ transform: "rotateZ(45deg)", width: "26px", height: "26px" }),
+      box({ width: "20px", height: "34px" }),
+      box({ transform: "rotateZ(30deg)", width: "20px", height: "34px" }),
+      box({ transform: "rotateZ(45deg)", width: "34px", height: "20px" }),
+      box({ transform: "rotateZ(45deg)", width: "20px", height: "34px", backgroundColor: PURPLE }),
+      box({ transform: "rotateZ(45deg)", width: "20px", height: "34px", backgroundColor: RED }),
+      box({ width: "40px", height: "14px" }),
+      box({ borderRadius: "50%", width: "24px", height: "24px" }),
+      box({ backgroundColor: YELLOW, width: "24px", height: "24px" }),
+      box({ transform: "rotateZ(60deg)", width: "34px", height: "20px" }),
+      box({ transform: "rotateZ(-30deg)", width: "20px", height: "34px" }),
+      box({ width: "16px", height: "16px" }),
+      box({ transform: "rotateZ(45deg)", width: "14px", height: "14px" }),
+    ]),
+    page2: page(defaults(40), [
+      kite({ width: "20px", height: "34px" }),
+      box({ transform: "rotateZ(45deg)", width: "30px", height: "30px" }),
+      box({ transform: "rotateZ(-45deg)", width: "20px", height: "34px", backgroundColor: RED }),
+      box({ width: "34px", height: "20px" }),
+      box({ transform: "rotateZ(60deg)", width: "20px", height: "34px" }),
+      box({ transform: "rotateZ(45deg)", width: "34px", height: "20px", backgroundColor: PURPLE }),
+      box({ transform: "rotateZ(45deg)", width: "16px", height: "28px" }),
+      box({ borderRadius: "50%", width: "28px", height: "28px" }),
+      box({ backgroundColor: YELLOW, width: "22px", height: "22px" }),
+      box({ width: "50px", height: "16px" }),
+      box({ transform: "rotateZ(20deg)", width: "20px", height: "34px" }),
+      box({ transform: "rotateZ(45deg)", width: "20px", height: "34px", backgroundColor: YELLOW }),
+      box({ width: "18px", height: "18px" }),
+      box({ transform: "rotateZ(-60deg)", width: "34px", height: "20px" }),
+    ]),
+    page3: page(defaults(26), [
+      kite({ width: "20px", height: "34px" }),
+      box({ transform: "rotateZ(45deg)", width: "22px", height: "22px", backgroundColor: RED }),
+      box({ transform: "rotateZ(-45deg)", width: "20px", height: "34px" }),
+      box({ width: "38px", height: "38px" }),
+      box({ transform: "rotateZ(30deg)", width: "20px", height: "34px", backgroundColor: PURPLE }),
+      box({ transform: "rotateZ(45deg)", width: "34px", height: "20px" }),
+      box({ transform: "rotateZ(45deg)", width: "14px", height: "30px" }),
+      box({ borderRadius: "50%", width: "36px", height: "36px", backgroundColor: RED }),
+      box({ backgroundColor: YELLOW, width: "30px", height: "30px" }),
+      box({ width: "40px", height: "12px" }),
+      box({ transform: "rotateZ(60deg)", width: "20px", height: "34px" }),
+      box({ transform: "rotateZ(-30deg)", width: "34px", height: "20px" }),
+      box({ width: "14px", height: "14px" }),
+      box({ transform: "rotateZ(45deg)", width: "24px", height: "24px", backgroundColor: PURPLE }),
+      box({ transform: "rotateZ(10deg)", width: "20px", height: "34px", backgroundColor: YELLOW }),
+    ]),
+    page4: page(defaults(36), [
+      kite({ width: "20px", height: "34px" }),
+      box({ width: "48px", height: "48px" }),
+      box({ transform: "rotateZ(45deg)", width: "34px", height: "20px" }),
+      box({ transform: "rotateZ(-45deg)", width: "20px", height: "34px", backgroundColor: PURPLE }),
+      box({ width: "30px", height: "10px" }),
+      box({ transform: "rotateZ(45deg)", width: "28px", height: "28px" }),
+      box({ borderRadius: "50%", width: "14px", height: "14px", backgroundColor: RED }),
+      box({ backgroundColor: YELLOW, width: "26px", height: "26px" }),
+      box({ transform: "rotateZ(20deg)", width: "20px", height: "34px" }),
+      box({ transform: "rotateZ(45deg)", width: "20px", height: "34px", backgroundColor: RED }),
+      box({ width: "44px", height: "12px" }),
+      box({ transform: "rotateZ(70deg)", width: "34px", height: "20px" }),
+      box({ transform: "rotateZ(45deg)", width: "16px", height: "16px" }),
+      box({ width: "42px", height: "42px" }),
+      box({ transform: "rotateZ(-20deg)", width: "20px", height: "34px", backgroundColor: YELLOW }),
+    ]),
+    page5: page(defaults(44), [
+      kite({ width: "20px", height: "34px" }),
+      box({ transform: "rotateZ(45deg)", width: "30px", height: "30px", backgroundColor: PURPLE }),
+      box({ transform: "rotateZ(-45deg)", width: "20px", height: "34px", backgroundColor: RED }),
+      box({ width: "24px", height: "24px" }),
+      box({ transform: "rotateZ(30deg)", width: "34px", height: "20px" }),
+      box({ transform: "rotateZ(45deg)", width: "34px", height: "20px", backgroundColor: YELLOW }),
+      box({ width: "50px", height: "18px" }),
+      box({ transform: "rotateZ(60deg)", width: "20px", height: "34px" }),
+      box({ borderRadius: "50%", width: "40px", height: "40px", backgroundColor: PURPLE }),
+      box({ transform: "rotateZ(45deg)", width: "18px", height: "18px" }),
+      box({ width: "38px", height: "38px" }),
+      box({ transform: "rotateZ(-30deg)", width: "20px", height: "34px", backgroundColor: PURPLE }),
+      box({ backgroundColor: RED, width: "30px", height: "30px" }),
+      box({ transform: "rotateZ(15deg)", width: "34px", height: "20px" }),
+      box({ transform: "rotateZ(45deg)", width: "24px", height: "40px" }),
+    ]),
+    ok,
+  };
+
+  for (let p = 1; p <= 5; p++) {
+    const matches = level[`page${p}`].grid.filter((item) =>
+      ok.includes(item.uuid)
+    );
+    if (matches.length !== 1) {
+      throw new Error(`page${p} must contain exactly one correct item`);
+    }
+  }
+  return level;
+};
+
+// Levels 7-9 share one builder. The target is a fixed set of CSS traits. Each
+// distractor is the target with between minMut and maxMut trait groups changed.
+// Harder levels change fewer, or subtler, values.
+const CHALLENGE_TEAL = "#00B2A9";
+const CHALLENGE_PURPLE = "#451B7A";
+const CHALLENGE_RED = "#C8102E";
+const CHALLENGE_YELLOW = "#EAFF00";
+
+const buildChallengeLevel = ({ target, pool, minMut, maxMut }) => {
+  const ok = [];
+  const sig = (css) =>
+    JSON.stringify(Object.keys(css).sort().map((k) => [k, css[k]]));
+  const targetSig = sig(target);
+  const shuffle = (items) => {
+    for (let i = items.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [items[i], items[j]] = [items[j], items[i]];
+    }
+    return items;
+  };
+  const pick = (options) => options[Math.floor(Math.random() * options.length)];
+
+  const distractor = (taken) => {
+    for (;;) {
+      const count = minMut + Math.floor(Math.random() * (maxMut - minMut + 1));
+      const groups = shuffle([...pool]).slice(0, count);
+      const css = { ...target };
+      groups.forEach((group) => Object.assign(css, pick(group)));
+      const s = sig(css);
+      if (s !== targetSig && !taken.has(s)) {
+        taken.add(s);
+        return css;
+      }
+    }
+  };
+
+  const makeGrid = (withOk) => {
+    const taken = new Set([targetSig]);
+    const grid = [];
+    for (let i = 0; i < 14; i++) {
+      grid.push({ uuid: uuid(), css: distractor(taken) });
+    }
+    const id = uuid();
+    const item = { uuid: id, css: { ...target } };
+    if (withOk) ok.push(id);
+    grid.push(item);
+    return shuffle(grid);
+  };
+
+  const defaultItem = { width: "30px", height: "30px", backgroundColor: CHALLENGE_TEAL };
+  const level = {
+    standard: {
+      standard: true,
+      defaultItem,
+      grid: makeGrid(false).map((item) =>
+        sig(item.css) === targetSig ? { ...item, active: true } : item
+      ),
+    },
+  };
+  for (let p = 1; p <= 5; p++) {
+    level[`page${p}`] = { defaultItem, grid: makeGrid(true) };
+  }
+  level.ok = ok;
+
+  for (let p = 1; p <= 5; p++) {
+    const matches = level[`page${p}`].grid.filter((item) =>
+      ok.includes(item.uuid)
+    );
+    if (matches.length !== 1) {
+      throw new Error(`page${p} must contain exactly one correct item`);
+    }
+  }
+  return level;
+};
+
+// AI level 7 — unique feature: "the tall purple bar" (16x44). Distractors change
+// exactly one trait, so most look like the target at a glance.
+const buildAiLevel7 = () =>
+  buildChallengeLevel({
+    target: {
+      backgroundColor: CHALLENGE_PURPLE,
+      width: "16px",
+      height: "44px",
+      transform: "rotateZ(0deg)",
+      borderRadius: "0px",
+    },
+    pool: [
+      [
+        { backgroundColor: CHALLENGE_TEAL },
+        { backgroundColor: CHALLENGE_RED },
+        { backgroundColor: CHALLENGE_YELLOW },
+      ],
+      [
+        { width: "16px", height: "40px" },
+        { width: "14px", height: "44px" },
+        { width: "44px", height: "16px" },
+      ],
+      [{ transform: "rotateZ(45deg)" }, { transform: "rotateZ(90deg)" }],
+      [{ borderRadius: "50%" }],
+    ],
+    minMut: 1,
+    maxMut: 1,
+  });
+
+// AI level 8 — unique feature: "the rounded yellow diamond" (28px, rotated 45deg,
+// 20% corners). Distractors change one or two traits, some by only 2-5 units.
+const buildAiLevel8 = () =>
+  buildChallengeLevel({
+    target: {
+      backgroundColor: CHALLENGE_YELLOW,
+      width: "28px",
+      height: "28px",
+      transform: "rotateZ(45deg)",
+      borderRadius: "20%",
+    },
+    pool: [
+      [
+        { backgroundColor: CHALLENGE_PURPLE },
+        { backgroundColor: CHALLENGE_RED },
+        { backgroundColor: CHALLENGE_TEAL },
+      ],
+      [
+        { width: "26px", height: "26px" },
+        { width: "30px", height: "30px" },
+        { width: "28px", height: "24px" },
+      ],
+      [
+        { transform: "rotateZ(40deg)" },
+        { transform: "rotateZ(50deg)" },
+        { transform: "rotateZ(0deg)" },
+      ],
+      [
+        { borderRadius: "0px" },
+        { borderRadius: "10%" },
+        { borderRadius: "35%" },
+        { borderRadius: "50%" },
+      ],
+    ],
+    minMut: 1,
+    maxMut: 2,
+  });
+
+// AI level 9 — unique feature: "the tilted red bar" (30x18, rotated 15deg, 20%
+// corners, #C8102E). Hardest level: distractors use near-identical reds and
+// 1-degree tilts, and change up to three traits.
+const buildAiLevel9 = () =>
+  buildChallengeLevel({
+    target: {
+      backgroundColor: CHALLENGE_RED,
+      width: "30px",
+      height: "18px",
+      transform: "rotateZ(15deg)",
+      borderRadius: "20%",
+    },
+    pool: [
+      [
+        { backgroundColor: "#B3102A" },
+        { backgroundColor: "#D81E3C" },
+        { backgroundColor: CHALLENGE_PURPLE },
+      ],
+      [
+        { width: "30px", height: "20px" },
+        { width: "28px", height: "18px" },
+        { width: "32px", height: "18px" },
+        { width: "18px", height: "30px" },
+      ],
+      [
+        { transform: "rotateZ(14deg)" },
+        { transform: "rotateZ(16deg)" },
+        { transform: "rotateZ(-15deg)" },
+        { transform: "rotateZ(20deg)" },
+      ],
+      [
+        { borderRadius: "15%" },
+        { borderRadius: "25%" },
+        { borderRadius: "0px" },
+        { borderRadius: "50%" },
+      ],
+    ],
+    minMut: 1,
+    maxMut: 3,
+  });
+
+// Every grid (page 0 and pages 1-5) must have exactly 15 items. Filler boxes are
+// teal squares, which never match any level's target, so they add no ambiguity.
+const GRID_SIZE = 15;
+const padGrid = (grid) => {
+  const filler = [
+    { css: { width: "28px", height: "28px" } },
+    { css: { width: "36px", height: "36px" } },
+    { css: { width: "20px", height: "20px" } },
+    { css: { width: "42px", height: "12px" } },
+  ];
+  let i = 0;
+  while (grid.length < GRID_SIZE) {
+    grid.push({
+      uuid: crypto.randomUUID(),
+      css: { ...filler[i % filler.length].css },
+    });
+    i++;
+  }
+  return grid.slice(0, GRID_SIZE);
+};
+
 const outDir = path.join(__dirname, "../../public/level-ai");
 fs.mkdirSync(outDir, { recursive: true });
-fs.writeFile(
-  path.join(outDir, "3.json"),
-  JSON.stringify(buildAiLevel3(), null, 2),
-  (err) => {
-    if (err) throw err;
-    console.log("done: public/level-ai/3.json");
+const builders = {
+  1: buildAiLevel1,
+  2: buildAiLevel2,
+  3: buildAiLevel3,
+  4: buildAiLevel4,
+  5: buildAiLevel5,
+  6: buildAiLevel6,
+  7: buildAiLevel7,
+  8: buildAiLevel8,
+  9: buildAiLevel9,
+};
+for (const [num, build] of Object.entries(builders)) {
+  const level = build();
+  level.standard.grid = padGrid(level.standard.grid);
+  for (let p = 1; p <= 5; p++) {
+    level[`page${p}`].grid = padGrid(level[`page${p}`].grid);
   }
-);
+  fs.writeFileSync(
+    path.join(outDir, `${num}.json`),
+    JSON.stringify(level, null, 2)
+  );
+  console.log(`done: public/level-ai/${num}.json`);
+}

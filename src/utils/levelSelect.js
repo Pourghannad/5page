@@ -155,5 +155,47 @@ export const AiLevelSelect = [
         correct: 0,
         wrong: 0
       },
+    },
+    {
+      number: 4,
+      count: {
+        correct: 0,
+        wrong: 0
+      },
+    },
+    {
+      number: 5,
+      count: {
+        correct: 0,
+        wrong: 0
+      },
+    },
+    {
+      number: 6,
+      count: {
+        correct: 0,
+        wrong: 0
+      },
+    },
+    {
+      number: 7,
+      count: {
+        correct: 0,
+        wrong: 0
+      },
+    },
+    {
+      number: 8,
+      count: {
+        correct: 0,
+        wrong: 0
+      },
+    },
+    {
+      number: 9,
+      count: {
+        correct: 0,
+        wrong: 0
+      },
     }
   ];
