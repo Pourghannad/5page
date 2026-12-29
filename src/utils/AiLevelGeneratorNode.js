@@ -1142,6 +1142,49 @@ const buildAiLevel10 = () => {
   return level;
 };
 
+// AI level 11 — identify the muted violet sliver: a tiny, softly rounded
+// rectangle at a precise shallow angle. Distractors alter one subtle value
+// at a time (including near-neighbor color and 1–3 degree angle changes).
+const buildAiLevel11 = () =>
+  buildChallengeLevel({
+    target: {
+      backgroundColor: "#754C78",
+      width: "27px",
+      height: "19px",
+      transform: "rotateZ(17deg)",
+      borderRadius: "18%",
+    },
+    pool: [
+      [
+        { backgroundColor: "#704B74" },
+        { backgroundColor: "#7A507D" },
+        { backgroundColor: "#754C79" },
+        { backgroundColor: "#6F4A73" },
+      ],
+      [
+        { width: "26px", height: "19px" },
+        { width: "28px", height: "19px" },
+        { width: "27px", height: "18px" },
+        { width: "27px", height: "20px" },
+        { width: "19px", height: "27px" },
+      ],
+      [
+        { transform: "rotateZ(15deg)" },
+        { transform: "rotateZ(16deg)" },
+        { transform: "rotateZ(18deg)" },
+        { transform: "rotateZ(19deg)" },
+      ],
+      [
+        { borderRadius: "16%" },
+        { borderRadius: "20%" },
+        { borderRadius: "22%" },
+        { borderRadius: "15%" },
+      ],
+    ],
+    minMut: 1,
+    maxMut: 2,
+  });
+
 // Every grid (page 0 and pages 1-5) must have exactly 15 items. Filler boxes are
 // teal squares, which never match any level's target, so they add no ambiguity.
 const GRID_SIZE = 15;
@@ -1176,6 +1219,7 @@ const builders = {
   8: buildAiLevel8,
   9: buildAiLevel9,
   10: buildAiLevel10,
+  11: buildAiLevel11,
 };
 const COLORS = [CHALLENGE_TEAL, CHALLENGE_PURPLE, CHALLENGE_RED, CHALLENGE_YELLOW];
 const SIZES = [

@@ -1,0 +1,964 @@
+{
+  "standard": {
+    "standard": true,
+    "defaultItem": {
+      "width": "30px",
+      "height": "30px",
+      "backgroundColor": "#00B2A9"
+    },
+    "grid": [
+      {
+        "uuid": "f687184e-f13b-4469-b380-4bf44f83fd73",
+        "css": {
+          "backgroundColor": "#754C78",
+          "width": "27px",
+          "height": "18px",
+          "transform": "rotateZ(17deg)",
+          "borderRadius": "18%"
+        }
+      },
+      {
+        "uuid": "27154641-1df1-4612-b80e-eb931219d377",
+        "css": {
+          "backgroundColor": "#754C78",
+          "width": "27px",
+          "height": "19px",
+          "transform": "rotateZ(19deg)",
+          "borderRadius": "18%"
+        }
+      },
+      {
+        "uuid": "7662b871-c901-4811-a71b-222c76ecbff9",
+        "css": {
+          "backgroundColor": "#754C78",
+          "width": "27px",
+          "height": "19px",
+          "transform": "rotateZ(17deg)",
+          "borderRadius": "18%"
+        },
+        "active": true
+      },
+      {
+        "uuid": "df687765-ef7c-42c2-af62-b25c8a9d1769",
+        "css": {
+          "backgroundColor": "#704B74",
+          "width": "27px",
+          "height": "19px",
+          "transform": "rotateZ(16deg)",
+          "borderRadius": "18%"
+        }
+      },
+      {
+        "uuid": "a5492528-2c2d-4e67-b49d-82f76b86a613",
+        "css": {
+          "backgroundColor": "#754C78",
+          "width": "19px",
+          "height": "27px",
+          "transform": "rotateZ(17deg)",
+          "borderRadius": "18%"
+        }
+      },
+      {
+        "uuid": "7120f2d6-3f20-4d44-a8be-8dcb9489365f",
+        "css": {
+          "backgroundColor": "#00B2A9",
+          "width": "16px",
+          "height": "16px",
+          "transform": "rotateZ(45deg)",
+          "borderRadius": "50%"
+        }
+      },
+      {
+        "uuid": "d095280a-855d-4de3-bc2a-90fe3d9e9287",
+        "css": {
+          "backgroundColor": "#451B7A",
+          "width": "18px",
+          "height": "18px",
+          "transform": "rotateZ(45deg)"
+        }
+      },
+      {
+        "uuid": "775b2fa2-aab9-46ce-91f8-173a20a7f96b",
+        "css": {
+          "backgroundColor": "#754C78",
+          "width": "27px",
+          "height": "19px",
+          "transform": "rotateZ(16deg)",
+          "borderRadius": "15%"
+        }
+      },
+      {
+        "uuid": "a90f8d11-879f-4fb3-8f64-2c53f5bf5dfa",
+        "css": {
+          "backgroundColor": "#704B74",
+          "width": "27px",
+          "height": "20px",
+          "transform": "rotateZ(17deg)",
+          "borderRadius": "18%"
+        }
+      },
+      {
+        "uuid": "89d5cad7-6b83-4de0-b626-52f3dc5955e5",
+        "css": {
+          "backgroundColor": "#754C78",
+          "width": "27px",
+          "height": "19px",
+          "transform": "rotateZ(17deg)",
+          "borderRadius": "16%"
+        }
+      },
+      {
+        "uuid": "7a9430dd-997b-4cbe-b193-43fe72185dec",
+        "css": {
+          "backgroundColor": "#754C78",
+          "width": "27px",
+          "height": "19px",
+          "transform": "rotateZ(17deg)",
+          "borderRadius": "20%"
+        }
+      },
+      {
+        "uuid": "10081e86-92a5-4c9c-94fb-dd91749f75ec",
+        "css": {
+          "backgroundColor": "#754C78",
+          "width": "27px",
+          "height": "19px",
+          "transform": "rotateZ(18deg)",
+          "borderRadius": "18%"
+        }
+      },
+      {
+        "uuid": "a521bfc0-3b3e-4d82-b67c-8dc162dac6b9",
+        "css": {
+          "backgroundColor": "#754C78",
+          "width": "26px",
+          "height": "19px",
+          "transform": "rotateZ(17deg)",
+          "borderRadius": "18%"
+        }
+      },
+      {
+        "uuid": "82ab9637-9576-4b03-930e-e83773982662",
+        "css": {
+          "backgroundColor": "#754C79",
+          "width": "26px",
+          "height": "19px",
+          "transform": "rotateZ(17deg)",
+          "borderRadius": "18%"
+        }
+      },
+      {
+        "uuid": "18c630ed-6642-4613-b70f-722df61c4c49",
+        "css": {
+          "backgroundColor": "#7A507D",
+          "width": "27px",
+          "height": "20px",
+          "transform": "rotateZ(17deg)",
+          "borderRadius": "18%"
+        }
+      }
+    ]
+  },
+  "page1": {
+    "defaultItem": {
+      "width": "30px",
+      "height": "30px",
+      "backgroundColor": "#00B2A9"
+    },
+    "grid": [
+      {
+        "uuid": "8319a361-08ab-4445-b96f-9a780ac9552c",
+        "css": {
+          "backgroundColor": "#754C78",
+          "width": "27px",
+          "height": "20px",
+          "transform": "rotateZ(17deg)",
+          "borderRadius": "18%"
+        }
+      },
+      {
+        "uuid": "c3ecc535-5678-455a-9637-483d00e76b37",
+        "css": {
+          "backgroundColor": "#754C78",
+          "width": "27px",
+          "height": "19px",
+          "transform": "rotateZ(17deg)",
+          "borderRadius": "16%"
+        }
+      },
+      {
+        "uuid": "1f8ad47f-c194-45f7-b3f6-197ced5c3046",
+        "css": {
+          "backgroundColor": "#754C78",
+          "width": "27px",
+          "height": "19px",
+          "transform": "rotateZ(17deg)",
+          "borderRadius": "20%"
+        }
+      },
+      {
+        "uuid": "2336c357-52bc-4a75-8e85-3e29499167a2",
+        "css": {
+          "backgroundColor": "#754C78",
+          "width": "27px",
+          "height": "19px",
+          "transform": "rotateZ(16deg)",
+          "borderRadius": "18%"
+        }
+      },
+      {
+        "uuid": "e4d87760-dbd3-4990-8bd3-2a37f217927c",
+        "css": {
+          "backgroundColor": "#754C78",
+          "width": "27px",
+          "height": "19px",
+          "transform": "rotateZ(15deg)",
+          "borderRadius": "20%"
+        }
+      },
+      {
+        "uuid": "b4027f4b-63bd-4eda-871a-41d96d32e9e0",
+        "css": {
+          "backgroundColor": "#754C78",
+          "width": "27px",
+          "height": "20px",
+          "transform": "rotateZ(17deg)",
+          "borderRadius": "22%"
+        }
+      },
+      {
+        "uuid": "d3b955a4-1971-4ad3-9a11-2b7c3663316f",
+        "css": {
+          "backgroundColor": "#754C79",
+          "width": "28px",
+          "height": "19px",
+          "transform": "rotateZ(17deg)",
+          "borderRadius": "18%"
+        }
+      },
+      {
+        "uuid": "99da073b-618b-442d-af8b-5cb28615456f",
+        "css": {
+          "backgroundColor": "#7A507D",
+          "width": "27px",
+          "height": "19px",
+          "transform": "rotateZ(17deg)",
+          "borderRadius": "18%"
+        }
+      },
+      {
+        "uuid": "34027c15-290e-40f8-99bb-5843e64bd75d",
+        "css": {
+          "backgroundColor": "#7A507D",
+          "width": "27px",
+          "height": "19px",
+          "transform": "rotateZ(17deg)",
+          "borderRadius": "22%"
+        }
+      },
+      {
+        "uuid": "cb4cf245-3599-4827-9c6f-5f07d6b0f869",
+        "css": {
+          "backgroundColor": "#754C78",
+          "width": "27px",
+          "height": "19px",
+          "transform": "rotateZ(17deg)",
+          "borderRadius": "22%"
+        }
+      },
+      {
+        "uuid": "d203a448-3f8e-4823-b9f2-7c73b5ec2c2e",
+        "css": {
+          "backgroundColor": "#754C78",
+          "width": "27px",
+          "height": "19px",
+          "transform": "rotateZ(17deg)",
+          "borderRadius": "18%"
+        }
+      },
+      {
+        "uuid": "aad77d9c-9d24-4975-b845-0e3434b7018b",
+        "css": {
+          "backgroundColor": "#6F4A73",
+          "width": "26px",
+          "height": "19px",
+          "transform": "rotateZ(17deg)",
+          "borderRadius": "18%"
+        }
+      },
+      {
+        "uuid": "6bfbec3e-1f67-4827-b939-0b34290868ba",
+        "css": {
+          "backgroundColor": "#754C78",
+          "width": "27px",
+          "height": "20px",
+          "transform": "rotateZ(15deg)",
+          "borderRadius": "18%"
+        }
+      },
+      {
+        "uuid": "ccd1208f-4ac2-416e-9ec6-069fc70021f2",
+        "css": {
+          "backgroundColor": "#754C78",
+          "width": "26px",
+          "height": "19px",
+          "transform": "rotateZ(16deg)",
+          "borderRadius": "18%"
+        }
+      },
+      {
+        "uuid": "991d04a2-1f3e-4476-9d55-042ec8ae1d39",
+        "css": {
+          "backgroundColor": "#7A507D",
+          "width": "27px",
+          "height": "20px",
+          "transform": "rotateZ(17deg)",
+          "borderRadius": "18%"
+        }
+      }
+    ]
+  },
+  "page2": {
+    "defaultItem": {
+      "width": "30px",
+      "height": "30px",
+      "backgroundColor": "#00B2A9"
+    },
+    "grid": [
+      {
+        "uuid": "9ceee6a9-61b6-43b4-bed0-cba11efadbb4",
+        "css": {
+          "backgroundColor": "#754C78",
+          "width": "27px",
+          "height": "19px",
+          "transform": "rotateZ(19deg)",
+          "borderRadius": "18%"
+        }
+      },
+      {
+        "uuid": "59bfd26e-fd01-4dc0-8e57-300da93a4013",
+        "css": {
+          "backgroundColor": "#754C78",
+          "width": "27px",
+          "height": "18px",
+          "transform": "rotateZ(17deg)",
+          "borderRadius": "18%"
+        }
+      },
+      {
+        "uuid": "6ac2bd62-1076-4055-bb5e-79f55af202b6",
+        "css": {
+          "backgroundColor": "#754C78",
+          "width": "27px",
+          "height": "18px",
+          "transform": "rotateZ(19deg)",
+          "borderRadius": "18%"
+        }
+      },
+      {
+        "uuid": "660b300c-871c-4996-a40f-19617a66f5f8",
+        "css": {
+          "backgroundColor": "#704B74",
+          "width": "27px",
+          "height": "19px",
+          "transform": "rotateZ(18deg)",
+          "borderRadius": "18%"
+        }
+      },
+      {
+        "uuid": "11d9d26c-9cfa-41ea-b507-e5724ddcc76a",
+        "css": {
+          "backgroundColor": "#7A507D",
+          "width": "27px",
+          "height": "19px",
+          "transform": "rotateZ(18deg)",
+          "borderRadius": "18%"
+        }
+      },
+      {
+        "uuid": "9c5afd23-814e-4abb-9801-82ff24871834",
+        "css": {
+          "backgroundColor": "#754C78",
+          "width": "27px",
+          "height": "19px",
+          "transform": "rotateZ(15deg)",
+          "borderRadius": "22%"
+        }
+      },
+      {
+        "uuid": "f75c2ed2-390a-4916-8b3b-7573484cdec7",
+        "css": {
+          "backgroundColor": "#6F4A73",
+          "width": "27px",
+          "height": "19px",
+          "transform": "rotateZ(16deg)",
+          "borderRadius": "18%"
+        }
+      },
+      {
+        "uuid": "7b17850f-4fac-479b-8178-6d81e3212156",
+        "css": {
+          "backgroundColor": "#754C78",
+          "width": "27px",
+          "height": "19px",
+          "transform": "rotateZ(17deg)",
+          "borderRadius": "20%"
+        }
+      },
+      {
+        "uuid": "83a79333-8018-4efb-b08e-9b3948a2bab0",
+        "css": {
+          "backgroundColor": "#704B74",
+          "width": "27px",
+          "height": "19px",
+          "transform": "rotateZ(17deg)",
+          "borderRadius": "20%"
+        }
+      },
+      {
+        "uuid": "9b923e82-282c-4fd2-8e73-7b2d68279213",
+        "css": {
+          "backgroundColor": "#704B74",
+          "width": "27px",
+          "height": "18px",
+          "transform": "rotateZ(17deg)",
+          "borderRadius": "18%"
+        }
+      },
+      {
+        "uuid": "b4db8664-a7a4-4ead-865a-259d5cd1cd79",
+        "css": {
+          "backgroundColor": "#754C78",
+          "width": "27px",
+          "height": "19px",
+          "transform": "rotateZ(17deg)",
+          "borderRadius": "22%"
+        }
+      },
+      {
+        "uuid": "f85c110f-2d2f-4047-ac12-d0f4ab722c18",
+        "css": {
+          "backgroundColor": "#754C79",
+          "width": "27px",
+          "height": "19px",
+          "transform": "rotateZ(18deg)",
+          "borderRadius": "18%"
+        }
+      },
+      {
+        "uuid": "b1d0594a-75be-492d-b946-21e7a3f22564",
+        "css": {
+          "backgroundColor": "#754C79",
+          "width": "27px",
+          "height": "20px",
+          "transform": "rotateZ(17deg)",
+          "borderRadius": "18%"
+        }
+      },
+      {
+        "uuid": "c1be441c-76a9-4445-baf6-d6fd23ca7440",
+        "css": {
+          "backgroundColor": "#754C78",
+          "width": "27px",
+          "height": "19px",
+          "transform": "rotateZ(17deg)",
+          "borderRadius": "18%"
+        }
+      },
+      {
+        "uuid": "1823954e-aca8-4338-9cd1-4669273631d7",
+        "css": {
+          "backgroundColor": "#754C78",
+          "width": "19px",
+          "height": "27px",
+          "transform": "rotateZ(17deg)",
+          "borderRadius": "15%"
+        }
+      }
+    ]
+  },
+  "page3": {
+    "defaultItem": {
+      "width": "30px",
+      "height": "30px",
+      "backgroundColor": "#00B2A9"
+    },
+    "grid": [
+      {
+        "uuid": "e3f8a686-25a2-47e1-bca5-474681e2632b",
+        "css": {
+          "backgroundColor": "#754C78",
+          "width": "27px",
+          "height": "19px",
+          "transform": "rotateZ(17deg)",
+          "borderRadius": "18%"
+        }
+      },
+      {
+        "uuid": "c9911f30-d80e-482e-9b83-1771351ef8a7",
+        "css": {
+          "backgroundColor": "#754C78",
+          "width": "27px",
+          "height": "19px",
+          "transform": "rotateZ(16deg)",
+          "borderRadius": "18%"
+        }
+      },
+      {
+        "uuid": "d5e4d461-fd2b-457d-b187-adf7fed15922",
+        "css": {
+          "backgroundColor": "#754C78",
+          "width": "27px",
+          "height": "19px",
+          "transform": "rotateZ(17deg)",
+          "borderRadius": "16%"
+        }
+      },
+      {
+        "uuid": "5ac7a5db-f49e-4f59-9f9d-24753ac9cbad",
+        "css": {
+          "backgroundColor": "#754C78",
+          "width": "27px",
+          "height": "19px",
+          "transform": "rotateZ(17deg)",
+          "borderRadius": "20%"
+        }
+      },
+      {
+        "uuid": "378b5733-e3ed-4ffe-a740-147695555e21",
+        "css": {
+          "backgroundColor": "#754C79",
+          "width": "27px",
+          "height": "20px",
+          "transform": "rotateZ(17deg)",
+          "borderRadius": "18%"
+        }
+      },
+      {
+        "uuid": "48758aa6-45d0-4a3d-909e-aab780dbece3",
+        "css": {
+          "backgroundColor": "#754C78",
+          "width": "27px",
+          "height": "19px",
+          "transform": "rotateZ(15deg)",
+          "borderRadius": "18%"
+        }
+      },
+      {
+        "uuid": "b3ffeeaa-1851-43c1-9a0f-a9c37a672b01",
+        "css": {
+          "backgroundColor": "#754C78",
+          "width": "27px",
+          "height": "19px",
+          "transform": "rotateZ(15deg)",
+          "borderRadius": "15%"
+        }
+      },
+      {
+        "uuid": "1fde5974-7e1e-49ab-a149-69805228edf2",
+        "css": {
+          "backgroundColor": "#6F4A73",
+          "width": "28px",
+          "height": "19px",
+          "transform": "rotateZ(17deg)",
+          "borderRadius": "18%"
+        }
+      },
+      {
+        "uuid": "43891f72-b984-4be4-b73c-cbfead7163c5",
+        "css": {
+          "backgroundColor": "#704B74",
+          "width": "27px",
+          "height": "19px",
+          "transform": "rotateZ(17deg)",
+          "borderRadius": "18%"
+        }
+      },
+      {
+        "uuid": "c4c6eb65-7ff2-4acd-b1a7-c45a4c3a1270",
+        "css": {
+          "backgroundColor": "#754C78",
+          "width": "19px",
+          "height": "27px",
+          "transform": "rotateZ(19deg)",
+          "borderRadius": "18%"
+        }
+      },
+      {
+        "uuid": "4c11e6c5-bca9-47cd-a340-e04946301e85",
+        "css": {
+          "backgroundColor": "#704B74",
+          "width": "27px",
+          "height": "19px",
+          "transform": "rotateZ(15deg)",
+          "borderRadius": "18%"
+        }
+      },
+      {
+        "uuid": "521f0fc0-d6d0-4237-b965-2ec39ff53bb5",
+        "css": {
+          "backgroundColor": "#754C78",
+          "width": "27px",
+          "height": "19px",
+          "transform": "rotateZ(19deg)",
+          "borderRadius": "18%"
+        }
+      },
+      {
+        "uuid": "c76bb13b-f44b-456c-b5a7-d52aaeed3c8a",
+        "css": {
+          "backgroundColor": "#704B74",
+          "width": "27px",
+          "height": "19px",
+          "transform": "rotateZ(19deg)",
+          "borderRadius": "18%"
+        }
+      },
+      {
+        "uuid": "34f017e8-07f2-4442-9e98-e9a28023a050",
+        "css": {
+          "backgroundColor": "#754C78",
+          "width": "27px",
+          "height": "20px",
+          "transform": "rotateZ(17deg)",
+          "borderRadius": "15%"
+        }
+      },
+      {
+        "uuid": "6efdf479-6a5e-4b96-a48c-1a05d9e07ae1",
+        "css": {
+          "backgroundColor": "#704B74",
+          "width": "28px",
+          "height": "19px",
+          "transform": "rotateZ(17deg)",
+          "borderRadius": "18%"
+        }
+      }
+    ]
+  },
+  "page4": {
+    "defaultItem": {
+      "width": "30px",
+      "height": "30px",
+      "backgroundColor": "#00B2A9"
+    },
+    "grid": [
+      {
+        "uuid": "50244e31-45a4-4f18-beb1-3b1a15b1c4de",
+        "css": {
+          "backgroundColor": "#754C78",
+          "width": "27px",
+          "height": "18px",
+          "transform": "rotateZ(17deg)",
+          "borderRadius": "18%"
+        }
+      },
+      {
+        "uuid": "4ca8cf0d-e83e-423a-baa8-602daedf4613",
+        "css": {
+          "backgroundColor": "#7A507D",
+          "width": "27px",
+          "height": "19px",
+          "transform": "rotateZ(17deg)",
+          "borderRadius": "18%"
+        }
+      },
+      {
+        "uuid": "c74315a5-0cc6-4af9-90be-b3006e6b445b",
+        "css": {
+          "backgroundColor": "#754C78",
+          "width": "27px",
+          "height": "19px",
+          "transform": "rotateZ(18deg)",
+          "borderRadius": "20%"
+        }
+      },
+      {
+        "uuid": "9e9a7f8f-9928-4bd2-b4df-21276045b9ee",
+        "css": {
+          "backgroundColor": "#754C79",
+          "width": "27px",
+          "height": "18px",
+          "transform": "rotateZ(17deg)",
+          "borderRadius": "18%"
+        }
+      },
+      {
+        "uuid": "803f474e-fd9e-4934-b6fb-6501f00a3eac",
+        "css": {
+          "backgroundColor": "#754C79",
+          "width": "27px",
+          "height": "19px",
+          "transform": "rotateZ(19deg)",
+          "borderRadius": "18%"
+        }
+      },
+      {
+        "uuid": "9ae85419-4182-474c-80fd-c27fbd2744b2",
+        "css": {
+          "backgroundColor": "#754C78",
+          "width": "27px",
+          "height": "19px",
+          "transform": "rotateZ(17deg)",
+          "borderRadius": "15%"
+        }
+      },
+      {
+        "uuid": "2b16686d-ad7b-4e78-98e8-c20f6e5e0f9d",
+        "css": {
+          "backgroundColor": "#754C78",
+          "width": "27px",
+          "height": "19px",
+          "transform": "rotateZ(17deg)",
+          "borderRadius": "18%"
+        }
+      },
+      {
+        "uuid": "fc34e207-4187-48fe-86fc-3b6b505506bb",
+        "css": {
+          "backgroundColor": "#754C79",
+          "width": "27px",
+          "height": "19px",
+          "transform": "rotateZ(17deg)",
+          "borderRadius": "15%"
+        }
+      },
+      {
+        "uuid": "83995053-1eb2-4ff9-9a97-1daabe3884b9",
+        "css": {
+          "backgroundColor": "#704B74",
+          "width": "27px",
+          "height": "19px",
+          "transform": "rotateZ(16deg)",
+          "borderRadius": "18%"
+        }
+      },
+      {
+        "uuid": "8627a9d1-30a5-4315-83d8-6c00df6a4bb2",
+        "css": {
+          "backgroundColor": "#704B74",
+          "width": "27px",
+          "height": "19px",
+          "transform": "rotateZ(17deg)",
+          "borderRadius": "22%"
+        }
+      },
+      {
+        "uuid": "820af8aa-0c8d-47e0-b5d6-e45de21c4843",
+        "css": {
+          "backgroundColor": "#754C78",
+          "width": "27px",
+          "height": "19px",
+          "transform": "rotateZ(17deg)",
+          "borderRadius": "20%"
+        }
+      },
+      {
+        "uuid": "a28117f2-6d27-4f9b-b4d3-f75c3d89f169",
+        "css": {
+          "backgroundColor": "#754C78",
+          "width": "27px",
+          "height": "19px",
+          "transform": "rotateZ(18deg)",
+          "borderRadius": "18%"
+        }
+      },
+      {
+        "uuid": "3e3ae530-2a05-4675-8969-208fd5a872b8",
+        "css": {
+          "backgroundColor": "#754C78",
+          "width": "28px",
+          "height": "19px",
+          "transform": "rotateZ(18deg)",
+          "borderRadius": "18%"
+        }
+      },
+      {
+        "uuid": "77b58afa-32b6-4d6c-b80c-58cca1643447",
+        "css": {
+          "backgroundColor": "#754C79",
+          "width": "27px",
+          "height": "19px",
+          "transform": "rotateZ(17deg)",
+          "borderRadius": "18%"
+        }
+      },
+      {
+        "uuid": "d863368d-0c3f-4427-8058-9b22d4287f83",
+        "css": {
+          "backgroundColor": "#7A507D",
+          "width": "27px",
+          "height": "19px",
+          "transform": "rotateZ(16deg)",
+          "borderRadius": "18%"
+        }
+      }
+    ]
+  },
+  "page5": {
+    "defaultItem": {
+      "width": "30px",
+      "height": "30px",
+      "backgroundColor": "#00B2A9"
+    },
+    "grid": [
+      {
+        "uuid": "2f2f2b36-8f39-4599-9266-f545af9180fb",
+        "css": {
+          "backgroundColor": "#754C78",
+          "width": "27px",
+          "height": "19px",
+          "transform": "rotateZ(19deg)",
+          "borderRadius": "16%"
+        }
+      },
+      {
+        "uuid": "69904091-1bca-41dc-a2f8-ea6b8c66d77e",
+        "css": {
+          "backgroundColor": "#754C78",
+          "width": "27px",
+          "height": "19px",
+          "transform": "rotateZ(16deg)",
+          "borderRadius": "18%"
+        }
+      },
+      {
+        "uuid": "cea2f87d-727e-477b-b57f-38aeafa7b8ea",
+        "css": {
+          "backgroundColor": "#7A507D",
+          "width": "28px",
+          "height": "19px",
+          "transform": "rotateZ(17deg)",
+          "borderRadius": "18%"
+        }
+      },
+      {
+        "uuid": "ca192abd-b9c9-4215-8e01-c520ef03dc30",
+        "css": {
+          "backgroundColor": "#754C78",
+          "width": "27px",
+          "height": "19px",
+          "transform": "rotateZ(18deg)",
+          "borderRadius": "16%"
+        }
+      },
+      {
+        "uuid": "eda87b4c-50af-4296-a774-1128118c970d",
+        "css": {
+          "backgroundColor": "#754C78",
+          "width": "27px",
+          "height": "19px",
+          "transform": "rotateZ(19deg)",
+          "borderRadius": "18%"
+        }
+      },
+      {
+        "uuid": "a7a356d2-cee8-43d1-b8fb-20c3e5a15ecd",
+        "css": {
+          "backgroundColor": "#754C78",
+          "width": "27px",
+          "height": "19px",
+          "transform": "rotateZ(16deg)",
+          "borderRadius": "15%"
+        }
+      },
+      {
+        "uuid": "248ad105-df35-4943-a89b-63b32bf48236",
+        "css": {
+          "backgroundColor": "#754C78",
+          "width": "19px",
+          "height": "27px",
+          "transform": "rotateZ(17deg)",
+          "borderRadius": "18%"
+        }
+      },
+      {
+        "uuid": "a5c7ef68-5166-4413-a8df-6f3b4d713595",
+        "css": {
+          "backgroundColor": "#754C78",
+          "width": "27px",
+          "height": "19px",
+          "transform": "rotateZ(17deg)",
+          "borderRadius": "18%"
+        }
+      },
+      {
+        "uuid": "2dec578b-ccd2-47c8-9658-efd30df4d64c",
+        "css": {
+          "backgroundColor": "#754C78",
+          "width": "19px",
+          "height": "27px",
+          "transform": "rotateZ(16deg)",
+          "borderRadius": "18%"
+        }
+      },
+      {
+        "uuid": "863cdfce-428d-4b91-880d-77f4482ea562",
+        "css": {
+          "backgroundColor": "#6F4A73",
+          "width": "27px",
+          "height": "19px",
+          "transform": "rotateZ(19deg)",
+          "borderRadius": "18%"
+        }
+      },
+      {
+        "uuid": "b1acf788-515c-4ad5-a31a-def297015f9b",
+        "css": {
+          "backgroundColor": "#7A507D",
+          "width": "27px",
+          "height": "19px",
+          "transform": "rotateZ(17deg)",
+          "borderRadius": "18%"
+        }
+      },
+      {
+        "uuid": "96e47af9-b9f7-4f10-81ba-1c72227cda96",
+        "css": {
+          "backgroundColor": "#754C78",
+          "width": "28px",
+          "height": "19px",
+          "transform": "rotateZ(16deg)",
+          "borderRadius": "18%"
+        }
+      },
+      {
+        "uuid": "fe7f4cf9-fc62-4044-9a19-ba65d48e9adf",
+        "css": {
+          "backgroundColor": "#6F4A73",
+          "width": "27px",
+          "height": "20px",
+          "transform": "rotateZ(17deg)",
+          "borderRadius": "18%"
+        }
+      },
+      {
+        "uuid": "fcf4c77e-1be4-475b-bd05-41922b2af53c",
+        "css": {
+          "backgroundColor": "#754C78",
+          "width": "27px",
+          "height": "19px",
+          "transform": "rotateZ(15deg)",
+          "borderRadius": "15%"
+        }
+      },
+      {
+        "uuid": "740cafeb-b953-4bbc-95bf-4ad4168a502b",
+        "css": {
+          "backgroundColor": "#754C78",
+          "width": "27px",
+          "height": "19px",
+          "transform": "rotateZ(17deg)",
+          "borderRadius": "16%"
+        }
+      }
+    ]
+  },
+  "ok": [
+    "d203a448-3f8e-4823-b9f2-7c73b5ec2c2e",
+    "c1be441c-76a9-4445-baf6-d6fd23ca7440",
+    "e3f8a686-25a2-47e1-bca5-474681e2632b",
+    "2b16686d-ad7b-4e78-98e8-c20f6e5e0f9d",
+    "a5c7ef68-5166-4413-a8df-6f3b4d713595"
+  ]
+}
