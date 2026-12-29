@@ -14,7 +14,7 @@ export const SECTIONS = {
     title: "AI",
     storageKey: "aiLevel",
     folder: "level-ai",
-    maxLevel: 9,
+    maxLevel: 10,
     levels: AiLevelSelect,
   },
 };

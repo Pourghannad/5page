@@ -1090,6 +1090,58 @@ const buildAiLevel9 = () =>
     maxMut: 3,
   });
 
+// AI level 10 — image mode. The target is the exact reference image; each
+// distractor uses the same image with a barely perceptible crop, scale, tint,
+// or rotation. This makes the final level a visual-detail challenge rather
+// than a simple color/shape comparison.
+const buildAiLevel10 = () => {
+  // Reuse a bundled image from the classic image level. This keeps the AI
+  // level self-contained and avoids relying on a remote image URL.
+  const classic = JSON.parse(
+    fs.readFileSync(path.join(__dirname, "../../public/level/10.json"), "utf8")
+  );
+  const reference = classic.standard.grid.find((entry) => entry.active);
+  const image = reference.css.backgroundImage;
+  const ok = [];
+  const variants = [
+    { backgroundSize: "cover", backgroundPosition: "center" },
+    { backgroundSize: "101% 101%", backgroundPosition: "center" },
+    { backgroundSize: "cover", backgroundPosition: "49.5% 50%", filter: "saturate(0.97)" },
+    { backgroundSize: "99% 99%", backgroundPosition: "50.5% 49.5%", filter: "contrast(1.02)" },
+    { backgroundSize: "cover", backgroundPosition: "center", filter: "brightness(0.98)" },
+  ];
+  const shuffle = (items) => {
+    for (let i = items.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [items[i], items[j]] = [items[j], items[i]];
+    }
+    return items;
+  };
+  const item = (css) => ({ uuid: uuid(), css: { backgroundImage: image, ...css } });
+  const grid = (target) => {
+    const items = variants.map((css, i) => {
+      if (target && i === 0) {
+        const result = item(css);
+        ok.push(result.uuid);
+        return result;
+      }
+      return item(css);
+    });
+    return shuffle(items);
+  };
+  const level = { imageMode: true, standard: {
+    standard: true,
+    defaultItem: { backgroundSize: "cover" },
+    grid: grid(false).map((item, i) => ({ ...item, active: i === 0 }))
+  }};
+  // Keep the exact image only on the reference page; each later page has one.
+  level.standard.grid = [item(variants[0]), item(variants[1]), item(variants[2]), item(variants[3]), item(variants[4])];
+  level.standard.grid[0].active = true;
+  for (let p = 1; p <= 5; p++) level[`page${p}`] = { defaultItem: {}, grid: grid(true) };
+  level.ok = ok;
+  return level;
+};
+
 // Every grid (page 0 and pages 1-5) must have exactly 15 items. Filler boxes are
 // teal squares, which never match any level's target, so they add no ambiguity.
 const GRID_SIZE = 15;
@@ -1123,6 +1175,7 @@ const builders = {
   7: buildAiLevel7,
   8: buildAiLevel8,
   9: buildAiLevel9,
+  10: buildAiLevel10,
 };
 const COLORS = [CHALLENGE_TEAL, CHALLENGE_PURPLE, CHALLENGE_RED, CHALLENGE_YELLOW];
 const SIZES = [
@@ -1175,6 +1228,7 @@ const normalizeGrid = (grid, defaultItem, target, isStandard) => {
 };
 
 const normalizeLevel = (level) => {
+  if (level.imageMode) return;
   const active = level.standard.grid.find((item) => item.active);
   normalizeGrid(level.standard.grid, level.standard.defaultItem, active, true);
   for (let p = 1; p <= 5; p++) {
@@ -1189,15 +1243,17 @@ const validateLevel = (num, level) => {
   grids.forEach(({ grid, defaultItem }, i) => {
     if (grid.length !== GRID_SIZE) throw new Error(`level ${num} grid ${i}: size ${grid.length}`);
     const keys = grid.map((item) => keyOf(defaultItem, item.css));
-    if (new Set(keys).size !== keys.length) throw new Error(`level ${num} grid ${i}: duplicate items`);
+    if (!level.imageMode && new Set(keys).size !== keys.length) throw new Error(`level ${num} grid ${i}: duplicate items`);
   });
-  const active = level.standard.grid.find((item) => item.active);
-  const activeShape = shapeOf(level.standard.defaultItem, active.css);
-  level.standard.grid.forEach((item) => {
-    if (item !== active && shapeOf(level.standard.defaultItem, item.css) === activeShape) {
-      throw new Error(`level ${num}: page 0 item shares the active shape`);
-    }
-  });
+  if (!level.imageMode) {
+    const active = level.standard.grid.find((item) => item.active);
+    const activeShape = shapeOf(level.standard.defaultItem, active.css);
+    level.standard.grid.forEach((item) => {
+      if (item !== active && shapeOf(level.standard.defaultItem, item.css) === activeShape) {
+        throw new Error(`level ${num}: page 0 item shares the active shape`);
+      }
+    });
+  }
   for (let p = 1; p <= 5; p++) {
     const hits = level[`page${p}`].grid.filter((item) => level.ok.includes(item.uuid));
     if (hits.length !== 1) throw new Error(`level ${num} page ${p}: ${hits.length} correct items`);

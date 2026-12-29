@@ -198,4 +198,11 @@ export const AiLevelSelect = [
         wrong: 0
       },
     }
+    ,{
+      number: 10,
+      count: {
+        correct: 0,
+        wrong: 0
+      }
+    }
   ];
