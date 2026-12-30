@@ -1,0 +1,2 @@
+(this["webpackJsonp5page-pwa"]=this["webpackJsonp5page-pwa"]||[]).push([[8],{50:function(a,e,t){"use strict";t.r(e);var p=t(0),n=t.n(p);e.default=()=>n.a.createElement(n.a.Fragment,null,"About")}}]);
+//# sourceMappingURL=8.062bf0de.chunk.js.map
