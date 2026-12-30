@@ -1050,14 +1050,16 @@ const buildAiLevel8 = () =>
   });
 
 // Shape identity ignores color: no two items in a grid may share the same
-// footprint, rotation, and corner rounding. Levels 9-11 are built from blank
-// grids with this stricter rule so every item has a distinct shape.
+// footprint, rotation, corner rounding, or clip-path silhouette. Levels 9-12
+// are built from blank grids with this stricter rule so every item has a
+// distinct shape.
 const shapeSignature = (css) =>
   JSON.stringify([
     css.width,
     css.height,
     css.transform || "rotateZ(0deg)",
     css.borderRadius || "0%",
+    css.clipPath || "none",
   ]);
 
 const randEven = (min, max) => {
@@ -1179,13 +1181,99 @@ const SHAPE_FAMILY_BUILDERS = {
       radius: Math.random() < 0.5 ? "50% 15% 50% 15%" : "15% 50% 15% 50%",
     };
   },
+  // Cut-paper silhouettes used by the creative polygon level.
+  triangle: () => {
+    const height = randEven(28, 36);
+    return {
+      width: randEven(28, 38),
+      height,
+      angle: [0, 12, -12][Math.floor(Math.random() * 3)],
+      radius: 0,
+      clipPath: "polygon(50% 0%, 100% 100%, 0% 100%)",
+    };
+  },
+  trapezoid: () => {
+    return {
+      width: randEven(34, 44),
+      height: randEven(20, 28),
+      angle: [0, 180, 10, -10][Math.floor(Math.random() * 4)],
+      radius: 0,
+      clipPath: "polygon(20% 0%, 80% 0%, 100% 100%, 0% 100%)",
+    };
+  },
+  pentagon: () => {
+    return {
+      width: randEven(30, 40),
+      height: randEven(30, 40),
+      angle: [0, 18, -18, 36][Math.floor(Math.random() * 4)],
+      radius: 0,
+      clipPath: "polygon(50% 0%, 100% 38%, 82% 100%, 18% 100%, 0% 38%)",
+    };
+  },
+  hexagon: () => {
+    return {
+      width: randEven(32, 44),
+      height: randEven(28, 36),
+      angle: [0, 30, -30][Math.floor(Math.random() * 3)],
+      radius: 0,
+      clipPath: "polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%)",
+    };
+  },
+  chevron: () => {
+    return {
+      width: randEven(32, 44),
+      height: randEven(28, 36),
+      angle: [0, 90, -90, 180][Math.floor(Math.random() * 4)],
+      radius: 0,
+      clipPath: "polygon(0% 0%, 100% 0%, 72% 50%, 100% 100%, 0% 100%, 28% 50%)",
+    };
+  },
+  arrow: () => {
+    return {
+      width: randEven(34, 44),
+      height: randEven(24, 32),
+      angle: [0, 90, 180, -90][Math.floor(Math.random() * 4)],
+      radius: 0,
+      clipPath: "polygon(0% 22%, 58% 22%, 58% 0%, 100% 50%, 58% 100%, 58% 78%, 0% 78%)",
+    };
+  },
+  parallelogram: () => {
+    return {
+      width: randEven(34, 44),
+      height: randEven(22, 30),
+      angle: [0, 90][Math.floor(Math.random() * 2)],
+      radius: 0,
+      clipPath: "polygon(22% 0%, 100% 0%, 78% 100%, 0% 100%)",
+    };
+  },
+  "notched-square": () => {
+    const size = randEven(30, 40);
+    return {
+      width: size,
+      height: size,
+      angle: [0, 90, 180, 270][Math.floor(Math.random() * 4)],
+      radius: 0,
+      clipPath: "polygon(0% 0%, 100% 0%, 100% 68%, 68% 100%, 0% 100%)",
+    };
+  },
+  cross: () => {
+    const size = randEven(30, 40);
+    return {
+      width: size,
+      height: size,
+      angle: [0, 45][Math.floor(Math.random() * 2)],
+      radius: 0,
+      clipPath: "polygon(34% 0%, 66% 0%, 66% 34%, 100% 34%, 100% 66%, 66% 66%, 66% 100%, 34% 100%, 34% 66%, 0% 66%, 0% 34%, 34% 34%)",
+    };
+  },
 };
 
-const toShapeCss = ({ width, height, angle, radius }) => ({
+const toShapeCss = ({ width, height, angle, radius, clipPath }) => ({
   width: `${width}px`,
   height: `${height}px`,
   transform: `rotateZ(${angle}deg)`,
   borderRadius: typeof radius === "number" ? `${radius}%` : radius,
+  ...(clipPath ? { clipPath } : {}),
 });
 
 const buildUniqueShapeLevel = ({ target, palette }) => {
@@ -1215,7 +1303,7 @@ const buildUniqueShapeLevel = ({ target, palette }) => {
     // which repeats the target's shape family or color.
     const colors = shuffle([...nonTargetColors]).slice(0, 14);
     if (colors.length < 14) {
-      throw new Error("level 9-11 palette needs 14 non-target colors");
+      throw new Error("level 9-12 palette needs 14 non-target colors");
     }
     const families = shuffle([...familyNames]);
     const usedShapes = new Set([targetShape]);
@@ -1338,6 +1426,23 @@ const buildAiLevel11 = () =>
     palette: AI_UNIQUE_PALETTE,
   });
 
+// AI level 12 — creative cut-paper polygons. The target is the only clipped
+// triangle in each grid: a burnt-orange shape tilted 12 degrees. All other
+// items are different polygon families with their own unique colors.
+const buildAiLevel12 = () =>
+  buildUniqueShapeLevel({
+    target: {
+      backgroundColor: "#D9480F",
+      width: 36,
+      height: 32,
+      angle: 12,
+      radius: 0,
+      clipPath: "polygon(50% 0%, 100% 100%, 0% 100%)",
+      family: "triangle",
+    },
+    palette: AI_UNIQUE_PALETTE,
+  });
+
 // Every grid (page 0 and pages 1-5) must have exactly 15 items. Filler boxes are
 // teal squares, which never match any level's target, so they add no ambiguity.
 const GRID_SIZE = 15;
@@ -1373,6 +1478,7 @@ const builders = {
   9: buildAiLevel9,
   10: buildAiLevel10,
   11: buildAiLevel11,
+  12: buildAiLevel12,
 };
 const COLORS = [CHALLENGE_TEAL, CHALLENGE_PURPLE, CHALLENGE_RED, CHALLENGE_YELLOW];
 const SIZES = [
@@ -1400,7 +1506,13 @@ const keyOf = (defaultItem, css) =>
 const shapeOf = (defaultItem, css) => {
   const e = effectiveCss(defaultItem, css);
   const rotation = !e.transform || e.transform === "rotateZ(0deg)" ? "none" : e.transform;
-  return JSON.stringify([e.width, e.height, e.borderRadius ?? "0px", rotation]);
+  return JSON.stringify([
+    e.width,
+    e.height,
+    e.borderRadius ?? "0px",
+    rotation,
+    e.clipPath ?? "none",
+  ]);
 };
 
 const normalizeGrid = (grid, defaultItem, target, isStandard) => {
