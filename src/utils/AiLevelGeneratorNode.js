@@ -1489,12 +1489,13 @@ const SIZES = [
 const TRANSFORMS = [undefined, "rotateZ(45deg)", "rotateZ(-45deg)", "rotateZ(30deg)", "rotateZ(60deg)", "rotateZ(15deg)"];
 const RADII = [undefined, "50%"];
 const pickRandom = (options) => options[Math.floor(Math.random() * options.length)];
-const randomCss = () => {
+const randomCss = (rules = {}) => {
+  const { allowCircle = true, colors = COLORS } = rules;
   const [width, height] = pickRandom(SIZES);
-  const css = { backgroundColor: pickRandom(COLORS), width, height };
+  const css = { backgroundColor: pickRandom(colors), width, height };
   const transform = pickRandom(TRANSFORMS);
   if (transform) css.transform = transform;
-  const borderRadius = pickRandom(RADII);
+  const borderRadius = allowCircle ? pickRandom(RADII) : undefined;
   if (borderRadius) css.borderRadius = borderRadius;
   return css;
 };
@@ -1515,7 +1516,7 @@ const shapeOf = (defaultItem, css) => {
   ]);
 };
 
-const normalizeGrid = (grid, defaultItem, target, isStandard) => {
+const normalizeGrid = (grid, defaultItem, target, isStandard, rules) => {
   const targetKey = keyOf(defaultItem, target.css);
   const activeShape = isStandard ? shapeOf(defaultItem, target.css) : null;
   const seen = new Set([targetKey]);
@@ -1526,7 +1527,7 @@ const normalizeGrid = (grid, defaultItem, target, isStandard) => {
       (isStandard && shapeOf(defaultItem, item.css) === activeShape);
     if (clashes()) {
       do {
-        item.css = randomCss();
+        item.css = randomCss(rules);
       } while (
         seen.has(keyOf(defaultItem, item.css)) ||
         (isStandard && shapeOf(defaultItem, item.css) === activeShape)
@@ -1536,13 +1537,13 @@ const normalizeGrid = (grid, defaultItem, target, isStandard) => {
   }
 };
 
-const normalizeLevel = (level) => {
+const normalizeLevel = (level, rules) => {
   const active = level.standard.grid.find((item) => item.active);
-  normalizeGrid(level.standard.grid, level.standard.defaultItem, active, true);
+  normalizeGrid(level.standard.grid, level.standard.defaultItem, active, true, rules);
   for (let p = 1; p <= 5; p++) {
     const page = level[`page${p}`];
     const target = page.grid.find((item) => level.ok.includes(item.uuid));
-    normalizeGrid(page.grid, page.defaultItem, target, false);
+    normalizeGrid(page.grid, page.defaultItem, target, false, rules);
   }
 };
 
@@ -1576,6 +1577,18 @@ const validateLevel = (num, level) => {
     const hits = level[`page${p}`].grid.filter((item) => level.ok.includes(item.uuid));
     if (hits.length !== 1) throw new Error(`level ${num} page ${p}: ${hits.length} correct items`);
   }
+  if (num === "1") {
+    [level.standard, ...[1, 2, 3, 4, 5].map((p) => level[`page${p}`])].forEach(({ grid, defaultItem }, i) => {
+      const circles = grid.filter((item) => effectiveCss(defaultItem, item.css).borderRadius === "50%");
+      if (circles.length !== 1) throw new Error(`level ${num} grid ${i}: ${circles.length} circles`);
+    });
+  }
+  if (num === "2") {
+    [level.standard, ...[1, 2, 3, 4, 5].map((p) => level[`page${p}`])].forEach(({ grid, defaultItem }, i) => {
+      const purples = grid.filter((item) => effectiveCss(defaultItem, item.css).backgroundColor === CHALLENGE_PURPLE);
+      if (purples.length !== 1) throw new Error(`level ${num} grid ${i}: ${purples.length} purple items`);
+    });
+  }
 };
 
 const requestedLevels = process.argv.slice(2);
@@ -1586,7 +1599,11 @@ for (const [num, build] of Object.entries(builders)) {
   for (let p = 1; p <= 5; p++) {
     level[`page${p}`].grid = padGrid(level[`page${p}`].grid);
   }
-  normalizeLevel(level);
+  const rules = {
+    1: { allowCircle: false },
+    2: { colors: [CHALLENGE_TEAL, CHALLENGE_RED, CHALLENGE_YELLOW] },
+  }[num] || {};
+  normalizeLevel(level, rules);
   validateLevel(num, level);
   fs.writeFileSync(
     path.join(outDir, `${num}.json`),
